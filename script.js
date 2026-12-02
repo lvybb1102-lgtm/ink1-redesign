@@ -95,6 +95,8 @@
         var line = '관심 기종: ' + modelNameOnly(label);
         if (memoEl.value.indexOf('관심 기종') === -1) {
           memoEl.value = line + (memoEl.value ? '\n' + memoEl.value : '\n');
+        } else {
+          memoEl.value = memoEl.value.replace(/관심 기종:[^\n]*/, line);
         }
       }
       var target = document.getElementById('quote');
