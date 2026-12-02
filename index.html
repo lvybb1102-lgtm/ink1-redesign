@@ -22,7 +22,8 @@
 <meta name="twitter:image" content="https://ink1.kr/assets/og-image.jpg">
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./assets/favicon.svg">
-<link rel="stylesheet" href="./styles.css">
+<link rel="preload" as="image" href="./assets/models/sl-x6300lx.webp">
+<link rel="stylesheet" href="./styles.css?v=2">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -101,7 +102,7 @@
         <p class="lead">
           수우전산이 운영하는 아싸렌탈 수원지사 <strong>잉크원</strong>입니다.<br>
           사무실·학원·병원·매장에 맞는 기종을 골라 드리고,
-          배송·설치부터 소모품과 AS까지 한 번에 책임집니다.
+          설치부터 소모품·AS까지 책임집니다.
         </p>
         <div class="hero-cta">
           <a class="btn btn-call btn-lg" href="tel:1544-4065">
@@ -118,7 +119,7 @@
 
       <div class="hero-visual" aria-hidden="true">
         <div class="hero-card">
-          <img src="./assets/models/sl-x6300lx.webp" width="560" height="560" alt="삼성 A3 칼라 레이저복합기 SL-X6300LX" fetchpriority="high">
+          <img src="./assets/models/sl-x6300lx.webp" width="720" height="720" alt="삼성 A3 칼라 레이저복합기 SL-X6300LX" fetchpriority="high">
           <div class="hero-chip chip-price">
             <span>삼성 A3 칼라복합기</span>
             <strong>월 80,000원</strong>
@@ -147,68 +148,76 @@
     <div class="wrap">
       <header class="sec-head">
         <p class="sec-kicker">BEST 4</p>
-        <h2>지금 많이 나가는 기종</h2>
-        <p class="sec-desc">사무실 규모와 한 달 출력량에 맞춰 고르시면 됩니다. 상담 문의가 많은 기종부터 네 가지로 골랐습니다.</p>
+        <h2>많이 찾는 기종 4가지</h2>
+        <p class="sec-desc">사진·가격·핵심 사양만 담았습니다. 마음에 드는 기종은 바로 견적 받으세요.</p>
       </header>
 
       <div class="model-grid">
         <article class="model-card">
           <div class="model-media">
             <span class="badge">베스트</span>
-            <img src="./assets/models/sl-x6300lx.webp" width="560" height="560" alt="삼성 A3 칼라 레이저복합기 SL-X6300LX" loading="lazy">
+            <img src="./assets/models/sl-x6300lx.webp" width="720" height="720" alt="삼성 A3 칼라 레이저복합기 SL-X6300LX 실사 이미지" loading="lazy">
           </div>
           <div class="model-body">
             <p class="model-brand">SAMSUNG</p>
             <h3>SL-X6300LX</h3>
-            <p class="model-spec">A3 칼라 레이저복합기</p>
-            <p class="model-price"><strong>80,000</strong>원 <span>/ 월</span></p>
-            <button class="btn btn-line btn-block js-quote" data-model="삼성 SL-X6300LX (A3 칼라 레이저복합기)">이 기종으로 견적</button>
+            <p class="model-spec"><b>A3</b> 칼라 레이저 · <b>30ppm</b></p>
+            <div class="model-foot">
+              <p class="model-price"><strong>80,000</strong>원 <span>/월</span></p>
+              <button class="btn btn-quote js-quote" data-model="삼성 SL-X6300LX (A3 칼라 레이저복합기)">견적</button>
+            </div>
           </div>
         </article>
 
         <article class="model-card">
           <div class="model-media">
             <span class="badge badge-mint">소규모 사무실</span>
-            <img src="./assets/models/canon-gx7192.webp" width="560" height="560" alt="캐논 A4 칼라 잉크젯복합기 GX7192" loading="lazy">
+            <img src="./assets/models/canon-gx7192.webp" width="720" height="720" alt="캐논 A4 칼라 잉크젯복합기 GX7192 실사 이미지" loading="lazy">
           </div>
           <div class="model-body">
             <p class="model-brand">Canon</p>
             <h3>GX7192</h3>
-            <p class="model-spec">A4 칼라 잉크젯복합기</p>
-            <p class="model-price"><strong>30,000</strong>원 <span>/ 월</span></p>
-            <button class="btn btn-line btn-block js-quote" data-model="캐논 GX7192 (A4 칼라 잉크젯복합기)">이 기종으로 견적</button>
+            <p class="model-spec"><b>A4</b> 칼라 잉크젯 · <b>25ppm</b></p>
+            <div class="model-foot">
+              <p class="model-price"><strong>30,000</strong>원 <span>/월</span></p>
+              <button class="btn btn-quote js-quote" data-model="캐논 GX7192 (A4 칼라 잉크젯복합기)">견적</button>
+            </div>
           </div>
         </article>
 
         <article class="model-card">
           <div class="model-media">
             <span class="badge">가성비 A3</span>
-            <img src="./assets/models/sl-x6250lx.webp" width="560" height="560" alt="삼성 A3 칼라 레이저복합기 SL-X6250LX" loading="lazy">
+            <img src="./assets/models/sl-x6250lx.webp" width="720" height="720" alt="삼성 A3 칼라 레이저복합기 SL-X6250LX 실사 이미지" loading="lazy">
           </div>
           <div class="model-body">
             <p class="model-brand">SAMSUNG</p>
             <h3>SL-X6250LX</h3>
-            <p class="model-spec">A3 칼라 레이저복합기</p>
-            <p class="model-price"><strong>60,000</strong>원 <span>/ 월</span></p>
-            <button class="btn btn-line btn-block js-quote" data-model="삼성 SL-X6250LX (A3 칼라 레이저복합기)">이 기종으로 견적</button>
+            <p class="model-spec"><b>A3</b> 칼라 레이저 · <b>25ppm</b></p>
+            <div class="model-foot">
+              <p class="model-price"><strong>60,000</strong>원 <span>/월</span></p>
+              <button class="btn btn-quote js-quote" data-model="삼성 SL-X6250LX (A3 칼라 레이저복합기)">견적</button>
+            </div>
           </div>
         </article>
 
         <article class="model-card">
           <div class="model-media">
             <span class="badge badge-mint">1~2인 사무실</span>
-            <img src="./assets/models/epson-l6290.webp" width="560" height="560" alt="엡손 A4 칼라 잉크젯복합기 L6290" loading="lazy">
+            <img src="./assets/models/epson-l6290.webp" width="720" height="720" alt="엡손 A4 칼라 잉크젯복합기 L6290 실사 이미지" loading="lazy">
           </div>
           <div class="model-body">
             <p class="model-brand">EPSON</p>
             <h3>L6290</h3>
-            <p class="model-spec">A4 칼라 잉크젯복합기</p>
-            <p class="model-price"><strong>27,000</strong>원 <span>/ 월</span></p>
-            <button class="btn btn-line btn-block js-quote" data-model="엡손 L6290 (A4 칼라 잉크젯복합기)">이 기종으로 견적</button>
+            <p class="model-spec"><b>A4</b> 칼라 잉크젯 · <b>20ppm</b></p>
+            <div class="model-foot">
+              <p class="model-price"><strong>27,000</strong>원 <span>/월</span></p>
+              <button class="btn btn-quote js-quote" data-model="엡손 L6290 (A4 칼라 잉크젯복합기)">견적</button>
+            </div>
           </div>
         </article>
       </div>
-      <p class="tiny-note">표시 가격은 3년 약정 기준이며, 사양·설치 환경·소모품 조건에 따라 달라질 수 있습니다. 정확한 금액은 상담에서 확정해 드립니다.</p>
+      <p class="tiny-note">표시 가격은 3년 약정 기준입니다. 사양·설치 환경·소모품 조건에 따라 달라질 수 있어 정확한 금액은 상담에서 확정해 드립니다.</p>
     </div>
   </section>
 
@@ -218,66 +227,76 @@
       <header class="sec-head">
         <p class="sec-kicker">CATALOG</p>
         <h2>복합기 말고도 빌릴 수 있습니다</h2>
-        <p class="sec-desc">사무실에 필요한 장비를 한 곳에서 맞추세요. 원하시는 품목을 누르면 견적 문의로 바로 이어집니다.</p>
+        <p class="sec-desc">사무실에 필요한 장비를 한 곳에서. 품목을 누르면 견적 문의로 이어집니다.</p>
       </header>
 
       <div class="cat-grid">
         <button class="cat-card js-quote" data-model="잉크젯복합기 (A3·A4)">
-          <span class="cat-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M7 8V4h10v4M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v6H7z"/></svg>
+          <span class="cat-media"><img src="./assets/models/hp9730.webp" width="720" height="720" alt="HP A3 칼라 잉크젯복합기 실사 이미지" loading="lazy"></span>
+          <span class="cat-body">
+            <strong>잉크젯복합기</strong>
+            <small>A3 · A4 · 무한잉크</small>
           </span>
-          <strong>잉크젯복합기</strong>
-          <small>A3 · A4 · 잉크젯 프린터</small>
         </button>
+
         <button class="cat-card js-quote" data-model="레이저복합기 (칼라·흑백)">
-          <span class="cat-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M6 9V4h12v5M6 18H4v-6h16v6h-2M6 14h12v6H6z"/></svg>
+          <span class="cat-media"><img src="./assets/models/sl-x9400lx.webp" width="720" height="720" alt="삼성 A3 칼라 레이저복합기 실사 이미지" loading="lazy"></span>
+          <span class="cat-body">
+            <strong>레이저복합기</strong>
+            <small>칼라 · 흑백 A3 · A4</small>
           </span>
-          <strong>레이저복합기</strong>
-          <small>칼라·흑백 A3 · A4</small>
         </button>
+
         <button class="cat-card js-quote" data-model="문서세단기">
-          <span class="cat-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M4 7h16v10H4zM8 11h8M8 15h5"/></svg>
+          <span class="cat-media"><img src="./assets/items/shredder.webp" width="640" height="640" alt="대형 문서세단기 실사 이미지" loading="lazy"></span>
+          <span class="cat-body">
+            <strong>문서세단기</strong>
+            <small>사무실 서류 파쇄기</small>
           </span>
-          <strong>문서세단기</strong>
-          <small>사무실 서류 파쇄기</small>
         </button>
+
         <button class="cat-card js-quote" data-model="컴퓨터·노트북">
-          <span class="cat-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M3 5h18v11H3zM2 19h20"/></svg>
+          <span class="cat-media"><img src="./assets/items/pc.webp" width="640" height="640" alt="사무용 데스크톱 컴퓨터 실사 이미지" loading="lazy"></span>
+          <span class="cat-body">
+            <strong>컴퓨터·노트북</strong>
+            <small>사무용 PC · 노트북</small>
           </span>
-          <strong>컴퓨터·노트북</strong>
-          <small>사무용 PC · 노트북</small>
         </button>
+
         <button class="cat-card js-quote" data-model="모니터·대형TV">
-          <span class="cat-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M3 4h18v12H3zM8 20h8M12 16v4"/></svg>
+          <span class="cat-media"><img src="./assets/items/tv.webp" width="640" height="640" alt="75형 대형 TV 사이니지 실사 이미지" loading="lazy"></span>
+          <span class="cat-body">
+            <strong>모니터·대형TV</strong>
+            <small>모니터 · 사이니지 TV</small>
           </span>
-          <strong>모니터·대형TV</strong>
-          <small>모니터 · 사이니지 TV</small>
         </button>
+
         <button class="cat-card js-quote" data-model="플로터">
-          <span class="cat-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M4 9h16v7h-4M4 9V5h16v4M8 16h8v4H8z"/></svg>
+          <span class="cat-media"><img src="./assets/items/plotter.webp" width="640" height="640" alt="HP 디자인젯 플로터 실사 이미지" loading="lazy"></span>
+          <span class="cat-body">
+            <strong>플로터</strong>
+            <small>도면 · 설계 출력</small>
           </span>
-          <strong>플로터</strong>
-          <small>도면 · 설계 출력</small>
         </button>
+
         <button class="cat-card js-quote" data-model="의료기기">
-          <span class="cat-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>
+          <span class="cat-media"><img src="./assets/items/medical.webp" width="640" height="640" alt="재활 의료기기 실사 이미지" loading="lazy"></span>
+          <span class="cat-body">
+            <strong>의료기기</strong>
+            <small>재활 · 의료 장비</small>
           </span>
-          <strong>의료기기</strong>
-          <small>렌탈 · 유지보수</small>
         </button>
-        <button class="cat-card js-quote" data-model="복합기 수리·AS">
-          <span class="cat-ico" aria-hidden="true">
+
+        <a class="cat-card cat-card-as" href="tel:1544-4065">
+          <span class="cat-as-ico" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M14 6a4 4 0 0 1 5.3 5.3L11 19.6 4.4 13 12.7 4.7A4 4 0 0 0 14 6z"/></svg>
           </span>
-          <strong>수리 · AS</strong>
-          <small>임대 없이 수리만</small>
-        </button>
+          <span class="cat-body">
+            <strong>수리 · AS</strong>
+            <small>임대 없이 수리만</small>
+          </span>
+          <span class="cat-as-call">1544-4065</span>
+        </a>
       </div>
     </div>
   </section>
@@ -288,66 +307,109 @@
       <header class="sec-head">
         <p class="sec-kicker">PRICE</p>
         <h2>기종별 월 이용료</h2>
-        <p class="sec-desc">3년 약정 기준 금액입니다. 설치 장소와 한 달 출력량을 알려 주시면 더 정확한 견적을 드립니다.</p>
+        <p class="sec-desc">3년 약정 기준 금액입니다. 설치 지역과 한 달 출력량을 알려 주시면 정확한 견적을 드립니다.</p>
       </header>
 
-      <div class="price-list" role="table" aria-label="기종별 월 이용료">
-        <div class="price-row price-head" role="row">
-          <span role="columnheader">기종</span>
-          <span role="columnheader">월 이용료</span>
-          <span role="columnheader"><span class="sr-only">견적</span></span>
-        </div>
+      <div class="price-grid">
+        <article class="price-card">
+          <span class="pc-media"><img src="./assets/thumbs/sl-x9400lx.webp" width="360" height="324" alt="삼성 SL-X9400LX 실사 이미지" loading="lazy"></span>
+          <div class="pc-info">
+            <h3>SL-X9400LX</h3>
+            <p class="pc-spec">삼성 · A3 칼라 레이저 · 40ppm</p>
+            <p class="pc-price"><strong>200,000</strong>원 <span>/월</span></p>
+          </div>
+          <button class="pc-btn js-quote" data-model="삼성 SL-X9400LX (A3 칼라 레이저복합기)" aria-label="삼성 SL-X9400LX 견적 문의">견적</button>
+        </article>
 
-        <div class="price-row" role="row">
-          <span class="p-name" role="cell"><b>삼성 SL-X9400LX</b><em>A3 칼라 레이저복합기</em></span>
-          <span class="p-cost" role="cell"><b>200,000</b>원</span>
-          <span class="p-cell" role="cell"><button class="p-btn js-quote" data-model="삼성 SL-X9400LX (A3 칼라 레이저복합기)" aria-label="삼성 SL-X9400LX 견적 문의">견적</button></span>
-        </div>
-        <div class="price-row" role="row">
-          <span class="p-name" role="cell"><b>삼성 SL-X6300LX</b><em>A3 칼라 레이저복합기</em></span>
-          <span class="p-cost" role="cell"><b>80,000</b>원</span>
-          <span class="p-cell" role="cell"><button class="p-btn js-quote" data-model="삼성 SL-X6300LX (A3 칼라 레이저복합기)" aria-label="삼성 SL-X6300LX 견적 문의">견적</button></span>
-        </div>
-        <div class="price-row" role="row">
-          <span class="p-name" role="cell"><b>삼성 SL-X6250LX</b><em>A3 칼라 레이저복합기</em></span>
-          <span class="p-cost" role="cell"><b>60,000</b>원</span>
-          <span class="p-cell" role="cell"><button class="p-btn js-quote" data-model="삼성 SL-X6250LX (A3 칼라 레이저복합기)" aria-label="삼성 SL-X6250LX 견적 문의">견적</button></span>
-        </div>
-        <div class="price-row" role="row">
-          <span class="p-name" role="cell"><b>삼성 SL-X5230NR</b><em>A3 칼라 레이저복합기</em></span>
-          <span class="p-cost" role="cell"><b>50,000</b>원</span>
-          <span class="p-cell" role="cell"><button class="p-btn js-quote" data-model="삼성 SL-X5230NR (A3 칼라 레이저복합기)" aria-label="삼성 SL-X5230NR 견적 문의">견적</button></span>
-        </div>
-        <div class="price-row" role="row">
-          <span class="p-name" role="cell"><b>HP 9730</b><em>A3 칼라 잉크젯복합기</em></span>
-          <span class="p-cost" role="cell"><b>40,000</b>원</span>
-          <span class="p-cell" role="cell"><button class="p-btn js-quote" data-model="HP 9730 (A3 칼라 잉크젯복합기)" aria-label="HP 9730 견적 문의">견적</button></span>
-        </div>
-        <div class="price-row" role="row">
-          <span class="p-name" role="cell"><b>HP 7740</b><em>A3 칼라 잉크젯복합기</em></span>
-          <span class="p-cost" role="cell"><b>40,000</b>원</span>
-          <span class="p-cell" role="cell"><button class="p-btn js-quote" data-model="HP 7740 (A3 칼라 잉크젯복합기)" aria-label="HP 7740 견적 문의">견적</button></span>
-        </div>
-        <div class="price-row" role="row">
-          <span class="p-name" role="cell"><b>HP 9720</b><em>A3 칼라 잉크젯복합기</em></span>
-          <span class="p-cost" role="cell"><b>35,000</b>원</span>
-          <span class="p-cell" role="cell"><button class="p-btn js-quote" data-model="HP 9720 (A3 칼라 잉크젯복합기)" aria-label="HP 9720 견적 문의">견적</button></span>
-        </div>
-        <div class="price-row" role="row">
-          <span class="p-name" role="cell"><b>캐논 GX7192</b><em>A4 칼라 잉크젯복합기</em></span>
-          <span class="p-cost" role="cell"><b>30,000</b>원</span>
-          <span class="p-cell" role="cell"><button class="p-btn js-quote" data-model="캐논 GX7192 (A4 칼라 잉크젯복합기)" aria-label="캐논 GX7192 견적 문의">견적</button></span>
-        </div>
-        <div class="price-row" role="row">
-          <span class="p-name" role="cell"><b>엡손 L6290</b><em>A4 칼라 잉크젯복합기</em></span>
-          <span class="p-cost" role="cell"><b>27,000</b>원</span>
-          <span class="p-cell" role="cell"><button class="p-btn js-quote" data-model="엡손 L6290 (A4 칼라 잉크젯복합기)" aria-label="엡손 L6290 견적 문의">견적</button></span>
-        </div>
-        <div class="price-row" role="row">
-          <span class="p-name" role="cell"><b>HP 9110b</b><em>A4 칼라 잉크젯프린터</em></span>
-          <span class="p-cost" role="cell"><b>27,000</b>원</span>
-          <span class="p-cell" role="cell"><button class="p-btn js-quote" data-model="HP 9110b (A4 칼라 잉크젯프린터)" aria-label="HP 9110b 견적 문의">견적</button></span>
-        </div>
+        <article class="price-card">
+          <span class="pc-media"><img src="./assets/thumbs/sl-x6300lx.webp" width="360" height="324" alt="삼성 SL-X6300LX 실사 이미지" loading="lazy"></span>
+          <div class="pc-info">
+            <h3>SL-X6300LX</h3>
+            <p class="pc-spec">삼성 · A3 칼라 레이저 · 30ppm</p>
+            <p class="pc-price"><strong>80,000</strong>원 <span>/월</span></p>
+          </div>
+          <button class="pc-btn js-quote" data-model="삼성 SL-X6300LX (A3 칼라 레이저복합기)" aria-label="삼성 SL-X6300LX 견적 문의">견적</button>
+        </article>
+
+        <article class="price-card">
+          <span class="pc-media"><img src="./assets/thumbs/sl-x6250lx.webp" width="360" height="324" alt="삼성 SL-X6250LX 실사 이미지" loading="lazy"></span>
+          <div class="pc-info">
+            <h3>SL-X6250LX</h3>
+            <p class="pc-spec">삼성 · A3 칼라 레이저 · 25ppm</p>
+            <p class="pc-price"><strong>60,000</strong>원 <span>/월</span></p>
+          </div>
+          <button class="pc-btn js-quote" data-model="삼성 SL-X6250LX (A3 칼라 레이저복합기)" aria-label="삼성 SL-X6250LX 견적 문의">견적</button>
+        </article>
+
+        <article class="price-card">
+          <span class="pc-media"><img src="./assets/thumbs/sl-x5230nr.webp" width="360" height="324" alt="삼성 SL-X5230NR 실사 이미지" loading="lazy"></span>
+          <div class="pc-info">
+            <h3>SL-X5230NR</h3>
+            <p class="pc-spec">삼성 · A3 칼라 레이저 · 23ppm</p>
+            <p class="pc-price"><strong>50,000</strong>원 <span>/월</span></p>
+          </div>
+          <button class="pc-btn js-quote" data-model="삼성 SL-X5230NR (A3 칼라 레이저복합기)" aria-label="삼성 SL-X5230NR 견적 문의">견적</button>
+        </article>
+
+        <article class="price-card">
+          <span class="pc-media"><img src="./assets/thumbs/hp9730.webp" width="360" height="324" alt="HP 9730 실사 이미지" loading="lazy"></span>
+          <div class="pc-info">
+            <h3>HP 9730</h3>
+            <p class="pc-spec">HP · A3 칼라 잉크젯 · 34ppm</p>
+            <p class="pc-price"><strong>40,000</strong>원 <span>/월</span></p>
+          </div>
+          <button class="pc-btn js-quote" data-model="HP 9730 (A3 칼라 잉크젯복합기)" aria-label="HP 9730 견적 문의">견적</button>
+        </article>
+
+        <article class="price-card">
+          <span class="pc-media"><img src="./assets/thumbs/hp7740.webp" width="360" height="324" alt="HP 7740 실사 이미지" loading="lazy"></span>
+          <div class="pc-info">
+            <h3>HP 7740</h3>
+            <p class="pc-spec">HP · A3 칼라 잉크젯 · 34ppm</p>
+            <p class="pc-price"><strong>40,000</strong>원 <span>/월</span></p>
+          </div>
+          <button class="pc-btn js-quote" data-model="HP 7740 (A3 칼라 잉크젯복합기)" aria-label="HP 7740 견적 문의">견적</button>
+        </article>
+
+        <article class="price-card">
+          <span class="pc-media"><img src="./assets/thumbs/hp9720.webp" width="360" height="324" alt="HP 9720 실사 이미지" loading="lazy"></span>
+          <div class="pc-info">
+            <h3>HP 9720</h3>
+            <p class="pc-spec">HP · A3 칼라 잉크젯 · 34ppm</p>
+            <p class="pc-price"><strong>35,000</strong>원 <span>/월</span></p>
+          </div>
+          <button class="pc-btn js-quote" data-model="HP 9720 (A3 칼라 잉크젯복합기)" aria-label="HP 9720 견적 문의">견적</button>
+        </article>
+
+        <article class="price-card">
+          <span class="pc-media"><img src="./assets/thumbs/canon-gx7192.webp" width="360" height="324" alt="캐논 GX7192 실사 이미지" loading="lazy"></span>
+          <div class="pc-info">
+            <h3>GX7192</h3>
+            <p class="pc-spec">캐논 · A4 칼라 잉크젯 · 25ppm</p>
+            <p class="pc-price"><strong>30,000</strong>원 <span>/월</span></p>
+          </div>
+          <button class="pc-btn js-quote" data-model="캐논 GX7192 (A4 칼라 잉크젯복합기)" aria-label="캐논 GX7192 견적 문의">견적</button>
+        </article>
+
+        <article class="price-card">
+          <span class="pc-media"><img src="./assets/thumbs/epson-l6290.webp" width="360" height="324" alt="엡손 L6290 실사 이미지" loading="lazy"></span>
+          <div class="pc-info">
+            <h3>L6290</h3>
+            <p class="pc-spec">엡손 · A4 칼라 잉크젯 · 20ppm</p>
+            <p class="pc-price"><strong>27,000</strong>원 <span>/월</span></p>
+          </div>
+          <button class="pc-btn js-quote" data-model="엡손 L6290 (A4 칼라 잉크젯복합기)" aria-label="엡손 L6290 견적 문의">견적</button>
+        </article>
+
+        <article class="price-card">
+          <span class="pc-media"><img src="./assets/thumbs/hp9110b.webp" width="360" height="324" alt="HP 9110b 실사 이미지" loading="lazy"></span>
+          <div class="pc-info">
+            <h3>HP 9110b</h3>
+            <p class="pc-spec">HP · A4 칼라 잉크젯 프린터 · 32ppm</p>
+            <p class="pc-price"><strong>27,000</strong>원 <span>/월</span></p>
+          </div>
+          <button class="pc-btn js-quote" data-model="HP 9110b (A4 칼라 잉크젯프린터)" aria-label="HP 9110b 견적 문의">견적</button>
+        </article>
       </div>
       <p class="tiny-note">가격은 3년 약정·부가세 별도 기준입니다. 기종·약정 기간·기본매수 조건에 따라 조정될 수 있으며, 최종 금액은 상담에서 안내해 드립니다.</p>
     </div>
@@ -359,29 +421,29 @@
       <header class="sec-head">
         <p class="sec-kicker">WHY INK1</p>
         <h2>아싸렌탈 일사천리 서비스</h2>
-        <p class="sec-desc">아싸렌탈은 전국 어디서나 당일 배송·설치를 기본으로 합니다. 수원지사는 잉크원이 직접 운영합니다.</p>
+        <p class="sec-desc">전국 서비스는 아싸렌탈, 수원지사는 잉크원이 직접 운영합니다.</p>
       </header>
 
       <div class="value-grid">
         <article class="value-card">
           <span class="value-num">01</span>
           <h3>배송비 · 설치비 무료</h3>
-          <p>전국 모든 지역에 배송비와 설치비를 따로 받지 않습니다. 설치부터 시운전까지 기사가 직접 확인합니다.</p>
+          <p>전국 어디든 배송비·설치비를 따로 받지 않습니다.</p>
         </article>
         <article class="value-card">
           <span class="value-num">02</span>
-          <h3>업계 최다 기본매수</h3>
-          <p>기본 출력 매수를 넉넉하게 드리고, 한 달에 다 쓰지 못한 매수는 다음 달로 이월됩니다.</p>
+          <h3>기본매수 넉넉히</h3>
+          <p>한 달에 다 쓰지 못한 매수는 다음 달로 이월됩니다.</p>
         </article>
         <article class="value-card">
           <span class="value-num">03</span>
-          <h3>방문 + 실시간 원격 서비스</h3>
-          <p>전화 한 통이면 원격으로 먼저 확인하고, 해결이 어려우면 바로 방문합니다. 렌탈 기간 내 무상입니다.</p>
+          <h3>방문 + 원격 서비스</h3>
+          <p>전화로 먼저 확인하고, 필요하면 바로 방문합니다. 렌탈 기간 무상.</p>
         </article>
         <article class="value-card">
           <span class="value-num">04</span>
           <h3>수리 전문 회사가 운영</h3>
-          <p>잉크원은 복사기·프린터 임대와 수리를 함께 하는 <strong>수우전산</strong>이 운영합니다. 고장 때 다른 업체를 거치지 않습니다.</p>
+          <p>임대와 수리를 함께 하는 <strong>수우전산</strong>이 직접 운영합니다.</p>
         </article>
       </div>
     </div>
@@ -394,8 +456,8 @@
         <p class="sec-kicker">REPAIR &amp; AS</p>
         <h2>렌탈 없이 <em>수리만</em> 필요하셔도 됩니다</h2>
         <p>
-          이미 쓰고 계신 복합기·프린터가 말을 안 들을 때, 기종과 증상만 알려 주시면
-          방문 일정을 잡아 드립니다. 수원·안산·화성·용인·평택·성남 등 경기남부를 중심으로 출장합니다.
+          쓰고 계신 복합기·프린터가 말을 안 들을 때, 기종과 증상만 알려 주세요.
+          수원·안산·화성·용인·평택·성남 등 경기남부로 출장합니다.
         </p>
         <div class="chips" aria-label="자주 고치는 증상">
           <span>급지 불량</span>
@@ -434,10 +496,10 @@
         <p class="sec-desc">복잡한 서류 없이 전화·톡톡 한 번이면 됩니다.</p>
       </header>
       <ol class="steps">
-        <li><span class="step-num">1</span><h3>전화 · 톡톡 상담</h3><p>쓰시는 곳과 한 달 출력량을 알려 주세요.</p></li>
-        <li><span class="step-num">2</span><h3>기종 추천 · 견적</h3><p>맞는 기종과 월 이용료를 정리해 드립니다.</p></li>
-        <li><span class="step-num">3</span><h3>계약 · 배송 설치</h3><p>일정을 잡아 기사가 설치하고 시운전합니다.</p></li>
-        <li><span class="step-num">4</span><h3>사용 · AS</h3><p>토너·소모품과 고장 수리는 전화 한 통이면 됩니다.</p></li>
+        <li><span class="step-num">1</span><h3>전화 · 톡톡 상담</h3><p>쓰는 곳과 한 달 출력량만 알려 주세요.</p></li>
+        <li><span class="step-num">2</span><h3>기종 추천 · 견적</h3><p>맞는 기종과 월 요금을 정리해 드립니다.</p></li>
+        <li><span class="step-num">3</span><h3>계약 · 배송 설치</h3><p>기사가 설치하고 시운전까지 확인합니다.</p></li>
+        <li><span class="step-num">4</span><h3>사용 · AS</h3><p>소모품·고장은 전화 한 통이면 됩니다.</p></li>
       </ol>
     </div>
   </section>
@@ -448,7 +510,7 @@
       <header class="sec-head">
         <p class="sec-kicker">REVIEW</p>
         <h2>잉크원이 설치한 곳</h2>
-        <p class="sec-desc">학원·병원·매장·사무실까지, 실제로 설치한 현장입니다. 사진 후기는 블로그에 정리해 두었습니다.</p>
+        <p class="sec-desc">학원·병원·매장·사무실, 실제로 설치한 현장입니다. 사진 후기는 블로그에 정리해 두었습니다.</p>
       </header>
 
       <div class="review-grid">
@@ -530,7 +592,7 @@
         </details>
         <details>
           <summary>렌탈 없이 수리만 맡길 수 있나요?</summary>
-          <p>가능합니다. 복사기·프린터 임대와 수리를 함께 하는 수우전산이 직접 운영하므로, 다른 업체 기기도 수리를 맡으실 수 있습니다. 기종과 증상을 알려 주세요.</p>
+          <p>가능합니다. 복사기·프린터 임대와 수리를 함께 하는 수우전산이 직접 운영하므로, 다른 업체 기기도 수리를 맡기실 수 있습니다. 기종과 증상을 알려 주세요.</p>
         </details>
         <details>
           <summary>세금계산서 발행이 되나요?</summary>
@@ -547,7 +609,7 @@
         <div class="quote-copy">
           <p class="sec-kicker">QUOTE</p>
           <h2>1분이면 견적 문의 끝</h2>
-          <p>아래에 적어 주시면 <strong>문자·카카오톡으로 바로 보낼 수 있게</strong> 정리해 드립니다. 급하시면 전화가 가장 빠릅니다.</p>
+          <p>적어 주시면 <strong>문자·카카오톡으로 바로 보낼 수 있게</strong> 정리해 드립니다. 급하시면 전화가 가장 빠릅니다.</p>
           <ul class="quote-points">
             <li>전화 <a href="tel:1544-4065">1544-4065</a> <small>평일 09:00~17:00</small></li>
             <li>카카오톡 <a href="https://open.kakao.com/o/sEfRgrpi" target="_blank" rel="noopener">톡톡 상담</a></li>

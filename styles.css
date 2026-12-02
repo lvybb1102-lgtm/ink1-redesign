@@ -230,71 +230,99 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 
 .tiny-note{ margin-top:20px; font-size:13px; color:var(--muted); line-height:1.6; }
 
-/* ---------- 대표 기종 ---------- */
+/* ---------- 대표 기종 (사진 중심 카드) ---------- */
 .model-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
 .model-card{
-  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  background:#fff; border:1px solid var(--line); border-radius:18px;
   overflow:hidden; box-shadow:var(--shadow-s); display:flex; flex-direction:column;
   transition:transform .16s ease, box-shadow .16s ease;
 }
 .model-card:hover{ transform:translateY(-3px); box-shadow:var(--shadow-m); }
-.model-media{ position:relative; background:#eef3f9; }
-.model-media img{ width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; }
+.model-media{ position:relative; background:#f1f5fa; overflow:hidden; }
+.model-media img{
+  width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; object-position:center;
+  transition:transform .3s ease;
+}
+.model-card:hover .model-media img{ transform:scale(1.03); }
 .badge{
   position:absolute; left:12px; bottom:12px; z-index:2;
-  background:var(--navy); color:#fff; font-size:11.5px; font-weight:800;
-  padding:5px 10px; border-radius:999px; letter-spacing:-.01em;
-  box-shadow:0 4px 12px rgba(16,40,64,.18);
+  background:rgba(13,44,75,.92); color:#fff; font-size:12px; font-weight:800;
+  padding:6px 11px; border-radius:999px; letter-spacing:-.01em;
+  box-shadow:0 4px 12px rgba(16,40,64,.22);
 }
-.badge-mint{ background:var(--mint); }
-.model-body{ padding:18px 18px 20px; display:flex; flex-direction:column; flex:1; }
-.model-brand{ font-size:11px; letter-spacing:.12em; color:var(--muted); font-weight:700; }
-.model-body h3{ font-size:20px; margin-top:2px; color:var(--navy); letter-spacing:-.02em; }
-.model-spec{ font-size:13.5px; color:var(--muted); margin-top:4px; }
-.model-price{ margin:14px 0 16px; color:var(--navy); }
-.model-price strong{ font-size:26px; font-weight:800; letter-spacing:-.03em; }
+.badge-mint{ background:rgba(10,157,108,.95); }
+.model-body{ padding:16px 18px 18px; display:flex; flex-direction:column; flex:1; }
+.model-brand{ font-size:11px; letter-spacing:.12em; color:var(--muted); font-weight:800; }
+.model-body h3{ font-size:22px; margin-top:1px; color:var(--navy); letter-spacing:-.035em; }
+.model-spec{ font-size:14px; color:#4b6175; margin-top:5px; }
+.model-spec b{ color:var(--navy); font-weight:800; }
+.model-foot{
+  margin-top:auto; padding-top:14px; display:flex; align-items:flex-end;
+  justify-content:space-between; gap:10px;
+}
+.model-price{ color:var(--navy); line-height:1.1; }
+.model-price strong{ font-size:27px; font-weight:800; letter-spacing:-.04em; }
 .model-price span{ font-size:13px; color:var(--muted); }
-.model-body .btn{ margin-top:auto; }
+.btn-quote{
+  background:var(--navy); color:#fff; border-radius:11px; padding:10px 16px;
+  font-size:14px; font-weight:800; letter-spacing:-.02em; flex:0 0 auto;
+}
+.btn-quote:hover{ background:var(--navy-2); }
 
-/* ---------- 카테고리 ---------- */
+/* ---------- 렌탈 품목 (사진 카드) ---------- */
 .cat-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
 .cat-card{
-  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
-  padding:22px 20px; text-align:left; cursor:pointer; box-shadow:var(--shadow-s);
-  display:flex; flex-direction:column; gap:6px;
+  background:#fff; border:1px solid var(--line); border-radius:16px;
+  padding:0; text-align:left; cursor:pointer; box-shadow:var(--shadow-s);
+  display:flex; flex-direction:column; overflow:hidden;
   transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease;
 }
 .cat-card:hover{ transform:translateY(-2px); border-color:#bcd6ec; box-shadow:var(--shadow-m); }
-.cat-card strong{ font-size:16.5px; color:var(--navy); letter-spacing:-.02em; }
-.cat-card small{ font-size:13px; color:var(--muted); }
-.cat-ico{
-  width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center;
-  background:#eaf3fb; margin-bottom:8px;
+.cat-media{ display:block; background:#f1f5fa; }
+.cat-media img{ width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; object-position:center; }
+.cat-body{ display:flex; flex-direction:column; gap:2px; padding:14px 16px 16px; }
+.cat-body strong{ font-size:17px; color:var(--navy); letter-spacing:-.025em; }
+.cat-body small{ font-size:13px; color:var(--muted); }
+.cat-card-as{
+  background:linear-gradient(160deg,var(--navy) 0%, #14476f 100%); border-color:var(--navy);
+  color:#fff; justify-content:space-between; padding:22px 20px; gap:8px;
 }
-.cat-ico svg{ width:22px; height:22px; fill:none; stroke:var(--blue); stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.cat-card-as:hover{ border-color:#0b2038; }
+.cat-card-as .cat-body strong{ color:#fff; font-size:20px; }
+.cat-card-as .cat-body small{ color:#a9c6e0; font-size:13.5px; }
+.cat-as-ico{ display:block; }
+.cat-as-ico svg{ width:34px; height:34px; fill:none; stroke:#7fe0b8; stroke-width:1.8; stroke-linejoin:round; }
+.cat-as-call{
+  margin-top:6px; font-size:19px; font-weight:800; color:#fff; letter-spacing:-.02em;
+  display:inline-flex; align-items:center; gap:6px;
+}
+.cat-as-call::before{ content:"☎"; font-size:15px; color:#7fe0b8; }
 
-/* ---------- 가격 ---------- */
-.price-list{ border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:#fff; }
-.price-row{
-  display:grid; grid-template-columns:1fr 170px 76px; align-items:center; gap:12px;
-  padding:15px 22px; border-top:1px solid var(--line);
+/* ---------- 가격 (사진 + 이름 + 월요금) ---------- */
+.price-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+.price-card{
+  display:flex; align-items:center; gap:16px;
+  background:#fff; border:1px solid var(--line); border-radius:14px;
+  padding:12px 16px 12px 12px; box-shadow:var(--shadow-s);
+  transition:border-color .16s ease, box-shadow .16s ease;
 }
-.price-row:first-child{ border-top:0; }
-.price-head{
-  background:var(--soft); font-size:13px; font-weight:800; color:var(--muted);
-  letter-spacing:.04em; padding-top:12px; padding-bottom:12px;
+.price-card:hover{ border-color:#bcd6ec; box-shadow:var(--shadow-m); }
+.pc-media{
+  flex:0 0 auto; width:104px; height:92px; border-radius:11px; overflow:hidden;
+  background:#f1f5fa; display:block;
 }
-.p-name{ display:flex; flex-direction:column; line-height:1.35; }
-.p-name b{ font-size:16px; color:var(--navy); letter-spacing:-.02em; }
-.p-name em{ font-style:normal; font-size:13px; color:var(--muted); }
-.p-type{ font-size:13.5px; color:var(--muted); }
-.p-cost{ font-size:14px; color:var(--navy); text-align:right; }
-.p-cost b{ font-size:18px; font-weight:800; letter-spacing:-.03em; }
-.p-btn{
-  border:1px solid #cfdce8; background:#fff; border-radius:9px; padding:7px 0;
-  font-size:13px; font-weight:700; color:var(--blue); cursor:pointer; width:100%;
+.pc-media img{ width:100%; height:100%; object-fit:cover; object-position:center 52%; }
+.pc-info{ flex:1 1 auto; min-width:0; }
+.pc-info h3{ font-size:18px; color:var(--navy); letter-spacing:-.03em; line-height:1.25; }
+.pc-spec{ margin-top:3px; font-size:13px; color:var(--muted); line-height:1.4; }
+.pc-price{ margin-top:6px; color:var(--navy); line-height:1.1; }
+.pc-price strong{ font-size:21px; font-weight:800; letter-spacing:-.04em; }
+.pc-price span{ font-size:12.5px; color:var(--muted); }
+.pc-btn{
+  flex:0 0 auto; border:1px solid #cfdce8; background:#fff; border-radius:10px;
+  padding:10px 14px; font-size:13.5px; font-weight:800; color:var(--blue); cursor:pointer;
 }
-.p-btn:hover{ background:#f2f8ff; border-color:var(--blue); }
+.pc-btn:hover{ background:#f2f8ff; border-color:var(--blue); }
 
 /* ---------- 왜 잉크원 ---------- */
 .value-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
@@ -566,25 +594,34 @@ ul,ol{ margin:0; padding:0; list-style:none; }
   .chip-price strong{ font-size:19px; }
 
   .model-grid{ grid-template-columns:repeat(2,1fr); gap:12px; }
-  .model-body{ padding:14px 14px 16px; }
-  .model-body h3{ font-size:17px; }
-  .model-spec{ font-size:12px; }
-  .model-price{ margin:10px 0 12px; }
-  .model-price strong{ font-size:22px; }
-  .badge{ font-size:10.5px; padding:4px 8px; left:9px; bottom:9px; }
-  .btn.btn-block.btn-line{ font-size:13.5px; padding:10px 8px; }
+  .model-body{ padding:12px 13px 14px; }
+  .model-body h3{ font-size:18px; }
+  .model-spec{ font-size:12.5px; }
+  .model-foot{ padding-top:10px; gap:8px; flex-direction:column; align-items:stretch; }
+  .model-price{ text-align:left; }
+  .model-price strong{ font-size:21px; }
+  .model-price span{ font-size:12px; }
+  .btn-quote{ padding:10px 12px; font-size:13.5px; border-radius:10px; width:100%; }
+  .badge{ font-size:11px; padding:5px 9px; left:8px; bottom:8px; }
 
   .cat-grid{ grid-template-columns:repeat(2,1fr); gap:10px; }
-  .cat-card{ padding:16px 15px; }
-  .cat-card strong{ font-size:15px; }
-  .cat-card small{ font-size:12px; }
-  .cat-ico{ width:38px; height:38px; border-radius:10px; }
-  .cat-ico svg{ width:19px; height:19px; }
+  .cat-body{ padding:11px 12px 13px; }
+  .cat-body strong{ font-size:15px; }
+  .cat-body small{ font-size:12px; }
+  .cat-card-as{ padding:16px 14px; gap:6px; }
+  .cat-card-as .cat-body strong{ font-size:17px; }
+  .cat-card-as .cat-body small{ font-size:12px; }
+  .cat-as-ico svg{ width:26px; height:26px; }
+  .cat-as-call{ font-size:15px; }
 
-  .price-row{ grid-template-columns:1fr auto 62px; padding:13px 14px; gap:8px; }
-  .price-head{ display:none; }
-  .p-cost b{ font-size:16px; }
-  .p-name b{ font-size:15px; }
+  .price-grid{ grid-template-columns:1fr; gap:10px; }
+  .price-card{ gap:12px; padding:10px 12px 10px 10px; }
+  .pc-media{ width:84px; height:76px; border-radius:9px; }
+  .pc-info h3{ font-size:16.5px; }
+  .pc-spec{ font-size:12px; }
+  .pc-price{ margin-top:4px; }
+  .pc-price strong{ font-size:19px; }
+  .pc-btn{ padding:9px 11px; font-size:13px; }
 
   .value-grid{ grid-template-columns:1fr; gap:12px; }
   .steps{ grid-template-columns:1fr; gap:12px; }
