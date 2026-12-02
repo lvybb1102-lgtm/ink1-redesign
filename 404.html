@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>페이지를 찾을 수 없습니다 | 잉크원</title>
+<meta name="robots" content="noindex">
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    background:linear-gradient(160deg,#f7fbff,#eaf3fb);color:#132539;padding:24px}
+  .box{max-width:520px;text-align:center;background:#fff;border:1px solid #e2eaf2;border-radius:20px;
+    padding:40px 28px;box-shadow:0 14px 40px rgba(16,40,64,.08)}
+  h1{font-size:24px;margin:0 0 12px;letter-spacing:-.03em;color:#0d2c4b}
+  p{margin:0 0 8px;color:#5c7085;font-size:15px;line-height:1.7}
+  .big{font-size:52px;margin:0 0 6px}
+  a.btn{display:inline-block;margin-top:20px;background:linear-gradient(180deg,#0a9d6c,#078a5e);color:#fff;
+    text-decoration:none;font-weight:700;padding:14px 24px;border-radius:12px}
+  .tel{display:block;margin-top:14px;color:#155f9e;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+  <div class="box">
+    <p class="big">🖨️</p>
+    <h1>페이지를 찾을 수 없습니다</h1>
+    <p>주소가 바뀌었거나, 예전 주소로 들어오셨을 수 있습니다.</p>
+    <p>잠시 후 새 홈페이지로 이동합니다.</p>
+    <a class="btn" id="homeLink" href="/">잉크원 홈으로</a>
+    <a class="tel" href="tel:1544-4065">전화 상담 1544-4065</a>
+  </div>
+<script>
+  (function () {
+    var root = location.hostname.slice(-10) === 'github.io' ? '/ink1-redesign/' : '/';
+    document.getElementById('homeLink').setAttribute('href', root);
+    setTimeout(function () { location.replace(root); }, 2500);
+  })();
+</script>
+</body>
+</html>
