@@ -6,6 +6,12 @@
 /* hidden 속성이 display 보다 우선하도록 */
 [hidden]{ display:none !important; }
 
+/* 두 줄 버튼(작은 안내 + 큰 번호) 줄 간격 */
+.btn-call span,
+.btn-kakao span{ row-gap:2px; }
+.btn-call small,
+.btn-kakao small{ line-height:1.4; }
+
 /* ---------- 위치 표시 ---------- */
 .crumbs{ display:flex; align-items:center; gap:6px; font-size:13px; color:var(--muted); margin-bottom:14px; }
 .crumbs a{ color:var(--blue); font-weight:700; }
