@@ -137,6 +137,12 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 }
 .nav a:hover{ background:var(--soft); color:var(--navy); }
 
+/* 메뉴 항목이 7개가 되어 좁은 데스크톱에서도 한 줄에 들어가게 조정 */
+@media (max-width:1120px) and (min-width:901px){
+  .nav{ margin-left:4px; gap:0; }
+  .nav a{ padding:9px 8px; font-size:14.5px; }
+}
+
 .header-actions{ margin-left:auto; display:flex; align-items:center; gap:10px; }
 .nav-toggle{
   display:none; width:42px; height:42px; border:1px solid var(--line); border-radius:11px;
