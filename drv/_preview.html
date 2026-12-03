@@ -12,7 +12,7 @@
 </style>
 </head>
 <body>
-<div class="frame-wrap" id="wrap"><iframe id="f" src="./index.html" title="미리보기" scrolling="no"></iframe></div>
+<div class="frame-wrap" id="wrap"><iframe id="f" src="./index.html" title="미리보기"></iframe></div>
 <script>
   (function () {
     var f = document.getElementById('f');
@@ -26,6 +26,7 @@
         var h = Math.max(d.documentElement.scrollHeight, d.body.scrollHeight);
         if (h > 100 && Math.abs(h - parseFloat(f.style.height || 0)) > 2) {
           f.style.height = h + 'px';
+          d.documentElement.style.overflow = 'hidden';
         }
       } catch (e) {}
     }
