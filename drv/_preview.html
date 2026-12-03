@@ -24,14 +24,18 @@
       try {
         var d = f.contentDocument;
         var h = Math.max(d.documentElement.scrollHeight, d.body.scrollHeight);
-        if (h > 100) f.style.height = h + 'px';
+        if (h > 100 && Math.abs(h - parseFloat(f.style.height || 0)) > 2) {
+          f.style.height = h + 'px';
+        }
       } catch (e) {}
     }
     f.addEventListener('load', function () {
       fit();
-      setTimeout(fit, 600);
-      setTimeout(fit, 1800);
-      setTimeout(fit, 3500);
+      var n = 0;
+      var iv = setInterval(function () {
+        fit();
+        if (++n > 30) clearInterval(iv);
+      }, 400);
     });
   })();
 </script>
