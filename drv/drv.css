@@ -106,6 +106,39 @@
 .model-help{ font-size:13px; color:var(--muted); line-height:1.6; }
 .model-item-help{ background:#f7fbff; }
 
+
+/* ---------- 바로 다운로드 카드 (v2) ---------- */
+.vendor-count{
+  flex:0 0 auto; font-size:12.5px; font-weight:800; color:var(--blue);
+  background:#eef6fd; border-radius:999px; padding:6px 12px; white-space:nowrap;
+}
+.model-item{ gap:8px; }
+.model-top{ flex-direction:row; align-items:center; gap:8px; flex-wrap:wrap; }
+.dl-kind{
+  font-size:11px; font-weight:800; color:#0b7a55; background:#e6f7ef;
+  border-radius:6px; padding:2px 7px; letter-spacing:-.01em;
+}
+.model-meta{ font-size:12.5px; color:var(--muted); line-height:1.5; }
+.model-note{ font-size:12px; color:#7e93a6; line-height:1.45; }
+.model-actions{ margin-top:6px; }
+.btn-dl{
+  display:flex; flex-direction:column; gap:2px; width:100%;
+  border-radius:10px; padding:10px 13px; background:var(--navy); color:#fff;
+  font-size:13.5px; font-weight:800; letter-spacing:-.01em; text-align:center;
+  transition:background .12s ease, transform .12s ease;
+}
+.btn-dl span{ font-size:11.5px; font-weight:700; opacity:.8; }
+.btn-dl:hover{ background:var(--navy-2); }
+.btn-dl:active{ transform:translateY(1px); }
+.dl-help{
+  display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap;
+  margin:20px 0 14px; padding:18px 22px; border-radius:16px;
+  background:#f2f8fe; border:1px dashed #c9dcf0;
+}
+.dl-help b{ font-size:15.5px; color:var(--navy); }
+.dl-help p{ margin-top:4px; font-size:13.5px; color:var(--muted); line-height:1.6; }
+.dl-help-actions{ display:flex; gap:10px; flex-wrap:wrap; }
+
 /* 검색 결과 없음 */
 .drv-empty{
   margin:4px 0 22px; padding:22px; text-align:center; font-size:14.5px; color:var(--muted);
@@ -236,6 +269,8 @@
   .vendor-head p{ font-size:13px; }
   .model-list{ grid-template-columns:1fr; gap:10px; }
   .model-item{ padding:13px 14px; }
+  .model-top strong{ font-size:15.5px; }
+  .dl-help{ padding:16px; }
   .model-top strong{ font-size:16px; }
   .guide-grid{ grid-template-columns:1fr; gap:12px; }
   .guide-card{ padding:20px 18px; }
