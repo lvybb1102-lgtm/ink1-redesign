@@ -109,6 +109,15 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 }
 .btn-ghost-dark:hover{ background:rgba(255,255,255,.16); }
 
+/* 히어로 3번째 CTA — 프린터 드라이버·원격지원 (모바일에서 메뉴 안 열고 바로 탭) */
+.btn-drv{
+  background:#fff; border-color:#cfdce8; color:var(--navy);
+  font-size:14.5px; padding:13px 16px; gap:7px; letter-spacing:-.01em;
+}
+.btn-drv svg{ width:17px; height:17px; color:var(--blue); }
+.btn-drv:hover{ border-color:var(--blue); color:var(--blue); background:#f7fbff; }
+.btn-drv:hover svg{ color:inherit; }
+
 /* ---------- 헤더 ---------- */
 .site-header{
   position:sticky; top:0; z-index:100;
@@ -593,9 +602,11 @@ ul,ol{ margin:0; padding:0; list-style:none; }
   .hero h1{ font-size:clamp(28px,8.4vw,36px); }
   .lead{ font-size:15.5px; }
   .lead br{ display:none; }
-  .hero-cta{ gap:10px; }
+  .hero-cta{ gap:10px; margin-top:22px; }
   .hero-cta .btn{ flex:1 1 0; min-width:150px; padding:15px 14px; }
+  .hero-cta .btn-drv{ flex:1 1 100%; min-width:0; padding:12px 14px; font-size:14px; }
   .hero-cta .btn-call.btn-lg span{ font-size:17px; }
+  .hero-note{ margin-top:10px; }
   .hero-chip.chip-price{ padding:10px 13px; }
   .chip-price strong{ font-size:19px; }
 
