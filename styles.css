@@ -173,7 +173,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
   overflow:hidden;
 }
 .hero-inner{
-  display:grid; grid-template-columns:.86fr 1.14fr; gap:40px; align-items:center;
+  display:grid; grid-template-columns:.92fr 1.08fr; gap:38px; align-items:center;
   padding-top:56px; padding-bottom:64px;
 }
 .eyebrow{
@@ -185,8 +185,8 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 .eyebrow .dot{ width:7px; height:7px; border-radius:50%; background:var(--mint); box-shadow:0 0 0 3px rgba(10,157,108,.15); }
 
 .hero h1{
-  font-size:clamp(30px, 3.6vw, 46px);
-  font-weight:800; color:var(--navy); letter-spacing:-.045em; line-height:1.18;
+  font-size:clamp(29px, 3.3vw, 42px);
+  font-weight:800; color:var(--navy); letter-spacing:-.045em; line-height:1.2;
 }
 .hero h1 em{ font-style:normal; color:var(--blue);
   background:linear-gradient(transparent 66%, rgba(10,157,108,.20) 66%, rgba(10,157,108,.20) 92%, transparent 92%);
