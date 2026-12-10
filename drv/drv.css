@@ -251,6 +251,7 @@
 }
 .model-item.uni:hover{ border-color:#a9cdea; box-shadow:0 12px 26px rgba(13,44,75,.10); }
 .model-item.uni .model-top strong{ font-size:19px; }
+.model-item.uni .model-actions{ margin-top:auto; }
 .model-item.uni .model-note{ font-size:12.5px; line-height:1.55; }
 .uni-no{
   position:absolute; top:-13px; left:18px; width:30px; height:30px; border-radius:50%;
