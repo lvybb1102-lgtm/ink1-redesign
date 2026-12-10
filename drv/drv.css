@@ -243,9 +243,48 @@
 }
 .drv-toast.show{ opacity:1; visibility:visible; transform:translate(-50%,0); }
 
+/* ---------- 스캔 · 팩스 통합 카드 (v3) ---------- */
+.model-list.uni-grid{ grid-template-columns:repeat(3,1fr); gap:16px; margin-top:8px; }
+.model-item.uni{
+  position:relative; padding:22px 20px 18px; border-radius:16px;
+  background:#fff; border:1px solid #d9e6f2; gap:9px;
+}
+.model-item.uni:hover{ border-color:#a9cdea; box-shadow:0 12px 26px rgba(13,44,75,.10); }
+.model-item.uni .model-top strong{ font-size:19px; }
+.model-item.uni .model-note{ font-size:12.5px; line-height:1.55; }
+.uni-no{
+  position:absolute; top:-13px; left:18px; width:30px; height:30px; border-radius:50%;
+  background:var(--navy); color:#fff; font-size:14px; font-weight:800;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 4px 10px rgba(13,44,75,.22);
+}
+.btn-dl.btn-dl-lg{ padding:13px 14px; font-size:15px; border-radius:12px; }
+.btn-dl.btn-dl-lg span{ font-size:12px; }
+
+.scan-pick{
+  margin:4px 0 16px; padding:16px 18px; border-radius:14px;
+  background:#f2f8fe; border:1px dashed #c9dcf0;
+}
+.scan-pick-title{ font-size:14.5px; font-weight:800; color:var(--navy); margin-bottom:10px; }
+.scan-pick ul{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.scan-pick li{ background:#fff; border-radius:10px; padding:11px 13px; font-size:12.5px; color:var(--muted); line-height:1.5; }
+.scan-pick li b{ display:block; color:var(--navy); font-size:13.5px; margin-bottom:3px; }
+
+.scan-steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:0 0 16px; counter-reset:ss; }
+.scan-steps li{ position:relative; padding:12px 14px 12px 42px; border:1px solid var(--line); border-radius:12px; background:#fbfdff; }
+.scan-steps li::before{
+  counter-increment:ss; content:counter(ss); position:absolute; left:12px; top:12px;
+  width:20px; height:20px; border-radius:50%; background:#e6f0fa; color:var(--blue);
+  font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center;
+}
+.scan-steps b{ display:block; font-size:13.5px; color:var(--navy); }
+.scan-steps span{ display:block; margin-top:2px; font-size:12px; color:var(--muted); line-height:1.5; }
+
 /* ---------- 반응형 ---------- */
 @media (max-width:1080px){
   .model-list{ grid-template-columns:repeat(2,1fr); }
+  .model-list.uni-grid{ grid-template-columns:repeat(2,1fr); }
+  .scan-pick ul, .scan-steps{ grid-template-columns:1fr; }
   .guide-grid{ grid-template-columns:repeat(2,1fr); }
 }
 
@@ -268,6 +307,10 @@
   .vendor-head h3{ font-size:18px; }
   .vendor-head p{ font-size:13px; }
   .model-list{ grid-template-columns:1fr; gap:10px; }
+  .model-list.uni-grid{ grid-template-columns:1fr; gap:14px; margin-top:14px; }
+  .model-item.uni{ padding:18px 16px 16px; }
+  .model-item.uni .model-top strong{ font-size:17px; }
+  .scan-pick{ padding:14px; }
   .model-item{ padding:13px 14px; }
   .model-top strong{ font-size:15.5px; }
   .dl-help{ padding:16px; }
