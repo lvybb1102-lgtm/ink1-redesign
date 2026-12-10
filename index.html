@@ -22,8 +22,8 @@
 <meta name="twitter:image" content="https://ink1.kr/assets/og-image.jpg">
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./assets/favicon.svg">
-<link rel="preload" as="image" href="./assets/models/sl-x6300lx.webp">
-<link rel="stylesheet" href="./styles.css?v=3">
+<link rel="preload" as="image" href="./assets/hero-inkone-wide.webp">
+<link rel="stylesheet" href="./styles.css?v=4">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -122,19 +122,11 @@
         <p class="hero-note">평일 09:00~17:00 · 상담 후 <strong>당일 설치</strong>도 가능합니다</p>
       </div>
 
-      <div class="hero-visual" aria-hidden="true">
-        <div class="hero-card">
-          <img src="./assets/models/sl-x6300lx.webp" width="720" height="720" alt="삼성 A3 칼라 레이저복합기 SL-X6300LX" fetchpriority="high">
-          <div class="hero-chip chip-price">
-            <span>삼성 A3 칼라복합기</span>
-            <strong>월 80,000원</strong>
-            <em>3년 약정 기준</em>
-          </div>
-          <div class="hero-chip chip-fix">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 17.3l-4-4 1.5-1.5 2.5 2.5 6.4-6.4 1.5 1.5z"/></svg>
-            레이저·잉크젯 모두
-          </div>
-        </div>
+      <div class="hero-visual">
+        <picture>
+          <source media="(max-width:900px)" srcset="./assets/hero-inkone-tall.webp">
+          <img src="./assets/hero-inkone-wide.webp" width="1400" height="1050" alt="아싸렌탈 수원지사·잉크원 설치 기사와 복합기 — 프린터·복사기·PC 임대/판매, 상담 1544-4065" fetchpriority="high">
+        </picture>
       </div>
     </div>
 
@@ -520,12 +512,30 @@
       </header>
 
       <div class="review-grid">
-        <article class="review-card"><p class="r-region">수원 · 권선구</p><h3>수학·영어학원 개원</h3><p>개원 준비에 필요한 복합기를 엡손 EM-C800으로 설치했습니다.</p><span class="r-model">엡손 EM-C800</span></article>
-        <article class="review-card"><p class="r-region">평택 · 고덕</p><h3>학원 교재 출력</h3><p>교재·시험지 출력이 많은 학원에 삼성 SL-X6250LX와 EM-C800을 함께 설치했습니다.</p><span class="r-model">삼성 SL-X6250LX · 엡손 EM-C800</span></article>
-        <article class="review-card"><p class="r-region">안산 · 중앙역</p><h3>학원 고해상도 출력</h3><p>교재 출력이 많은 학원에 삼성 SL-X5280 레이저복합기를 설치했습니다.</p><span class="r-model">삼성 SL-X5280</span></article>
-        <article class="review-card"><p class="r-region">안산 · 단원구</p><h3>치과 데스크</h3><p>접수·서류 출력이 많은 치과 데스크에 대용량 무한잉크 복합기를 설치했습니다.</p><span class="r-model">엡손 EM-C800</span></article>
-        <article class="review-card"><p class="r-region">화성</p><h3>물류센터</h3><p>가성비를 우선하는 물류센터에 엡손 WF-C5790을 설치했습니다.</p><span class="r-model">엡손 WF-C5790</span></article>
-        <article class="review-card"><p class="r-region">수원역 · 공부방</p><h3>스캔이 답답했던 현장</h3><p>스캔 속도가 느려 불편했던 공부방의 복합기를 교체 설치했습니다.</p><span class="r-model">엡손 EM-C800 교체</span></article>
+        <article class="review-card">
+          <div class="review-media"><img src="./assets/reviews/review-01-academy-emc800.webp" width="800" height="600" alt="학원 교재 서가 옆에 설치한 엡손 EM-C800 복합기" loading="lazy"></div>
+          <div class="review-body"><p class="r-region">수원 · 권선구</p><h3>수학·영어학원 개원</h3><p>개원 준비에 필요한 복합기를 엡손 EM-C800으로 설치했습니다.</p><span class="r-model">엡손 EM-C800</span></div>
+        </article>
+        <article class="review-card">
+          <div class="review-media"><img src="./assets/reviews/review-02-office-slx.webp" width="800" height="600" alt="사무실에 설치한 삼성 A3 레이저복합기" loading="lazy"></div>
+          <div class="review-body"><p class="r-region">평택 · 고덕</p><h3>학원 교재 출력</h3><p>교재·시험지 출력이 많은 학원에 삼성 SL-X6250LX와 EM-C800을 함께 설치했습니다.</p><span class="r-model">삼성 SL-X6250LX · 엡손 EM-C800</span></div>
+        </article>
+        <article class="review-card">
+          <div class="review-media"><img src="./assets/reviews/review-03-classroom.webp" width="800" height="600" alt="복합기를 설치한 학원 교실" loading="lazy"></div>
+          <div class="review-body"><p class="r-region">안산 · 중앙역</p><h3>학원 고해상도 출력</h3><p>교재 출력이 많은 학원에 삼성 SL-X5280 레이저복합기를 설치했습니다.</p><span class="r-model">삼성 SL-X5280</span></div>
+        </article>
+        <article class="review-card">
+          <div class="review-media"><img src="./assets/reviews/review-04-desk.webp" width="800" height="600" alt="접수·서류 출력용 복합기를 놓은 매장 데스크" loading="lazy"></div>
+          <div class="review-body"><p class="r-region">안산 · 단원구</p><h3>치과 데스크</h3><p>접수·서류 출력이 많은 치과 데스크에 대용량 무한잉크 복합기를 설치했습니다.</p><span class="r-model">엡손 EM-C800</span></div>
+        </article>
+        <article class="review-card">
+          <div class="review-media"><img src="./assets/reviews/review-05-wf5790.webp" width="800" height="600" alt="화성 사업장에 설치한 엡손 WF-C5790 무한잉크 복합기" loading="lazy"></div>
+          <div class="review-body"><p class="r-region">화성</p><h3>물류센터</h3><p>가성비를 우선하는 물류센터에 엡손 WF-C5790을 설치했습니다.</p><span class="r-model">엡손 WF-C5790</span></div>
+        </article>
+        <article class="review-card">
+          <div class="review-media"><img src="./assets/reviews/review-06-studyroom.webp" width="800" height="600" alt="학원 사무공간에 설치한 엡손 복합기" loading="lazy"></div>
+          <div class="review-body"><p class="r-region">수원역 · 공부방</p><h3>스캔이 답답했던 현장</h3><p>스캔 속도가 느려 불편했던 공부방의 복합기를 교체 설치했습니다.</p><span class="r-model">엡손 EM-C800 교체</span></div>
+        </article>
       </div>
 
       <div class="review-links">

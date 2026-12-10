@@ -129,15 +129,16 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 
 .brand{ display:flex; align-items:center; gap:10px; flex:0 0 auto; }
 .brand-mark{
-  width:38px; height:38px; border-radius:11px;
+  width:40px; height:40px; border-radius:12px;
   background:linear-gradient(150deg,var(--navy),var(--blue));
   color:#fff; font-weight:800; font-size:19px;
   display:flex; align-items:center; justify-content:center;
   letter-spacing:-.04em;
 }
-.brand-text{ display:flex; flex-direction:column; line-height:1.12; }
-.brand-text strong{ font-size:19px; letter-spacing:-.04em; color:var(--navy); }
-.brand-text small{ font-size:11px; color:var(--muted); letter-spacing:.02em; }
+/* 로고: '잉크원'은 크게, '아싸렌탈 수원지사'는 작게 — 대비를 분명히 */
+.brand-text{ display:flex; flex-direction:column; line-height:1.06; }
+.brand-text strong{ font-size:26px; line-height:1.06; font-weight:800; letter-spacing:-.055em; color:var(--navy); }
+.brand-text small{ margin-top:3px; font-size:9.5px; font-weight:600; color:var(--muted); letter-spacing:.06em; line-height:1.2; }
 
 .nav{ display:flex; align-items:center; gap:4px; margin-left:14px; }
 .nav a{
@@ -172,8 +173,8 @@ ul,ol{ margin:0; padding:0; list-style:none; }
   overflow:hidden;
 }
 .hero-inner{
-  display:grid; grid-template-columns:1.05fr .95fr; gap:48px; align-items:center;
-  padding-top:64px; padding-bottom:72px;
+  display:grid; grid-template-columns:.86fr 1.14fr; gap:40px; align-items:center;
+  padding-top:56px; padding-bottom:64px;
 }
 .eyebrow{
   display:inline-flex; align-items:center; gap:8px;
@@ -184,8 +185,8 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 .eyebrow .dot{ width:7px; height:7px; border-radius:50%; background:var(--mint); box-shadow:0 0 0 3px rgba(10,157,108,.15); }
 
 .hero h1{
-  font-size:clamp(32px, 4.1vw, 52px);
-  font-weight:800; color:var(--navy); letter-spacing:-.045em; line-height:1.2;
+  font-size:clamp(30px, 3.6vw, 46px);
+  font-weight:800; color:var(--navy); letter-spacing:-.045em; line-height:1.18;
 }
 .hero h1 em{ font-style:normal; color:var(--blue);
   background:linear-gradient(transparent 66%, rgba(10,157,108,.20) 66%, rgba(10,157,108,.20) 92%, transparent 92%);
@@ -199,6 +200,13 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 .hero-note strong{ color:var(--mint-d); }
 
 .hero-visual{ position:relative; }
+/* 대문 이미지 — 잉크원 브랜드 사진을 크게 */
+.hero-visual picture{ display:block; }
+.hero-visual img{
+  display:block; width:100%; height:auto;
+  border-radius:26px;
+  box-shadow:0 22px 55px rgba(13,44,75,.18), 0 2px 6px rgba(13,44,75,.10);
+}
 .hero-card{
   position:relative; border-radius:26px; overflow:hidden;
   background:linear-gradient(160deg,#eef5fc,#dfeaf6);
@@ -403,13 +411,23 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 .review-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
 .review-card{
   background:#fff; border:1px solid var(--line); border-radius:var(--radius);
-  padding:24px 22px; box-shadow:var(--shadow-s);
+  overflow:hidden; box-shadow:var(--shadow-s); display:flex; flex-direction:column;
+  transition:transform .16s ease, box-shadow .16s ease;
 }
+.review-card:hover{ transform:translateY(-3px); box-shadow:var(--shadow-m); }
+.review-media{ background:#eef3f8; overflow:hidden; }
+.review-media img{
+  display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; object-position:center;
+  transition:transform .35s ease;
+}
+.review-card:hover .review-media img{ transform:scale(1.03); }
+.review-body{ padding:20px 20px 22px; display:flex; flex-direction:column; flex:1; }
 .r-region{ font-size:12.5px; font-weight:800; color:var(--mint-d); letter-spacing:.02em; }
 .review-card h3{ margin-top:6px; font-size:16.5px; color:var(--navy); letter-spacing:-.02em; }
 .review-card p{ margin-top:8px; font-size:14px; color:#4b6175; line-height:1.7; }
+.review-body p:last-of-type{ margin-bottom:14px; }
 .r-model{
-  display:inline-block; margin-top:14px; font-size:12px; font-weight:700; color:var(--blue);
+  align-self:flex-start; margin-top:auto; font-size:12px; font-weight:700; color:var(--blue);
   background:#eef6fd; border-radius:8px; padding:4px 9px;
 }
 .review-links{ display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
@@ -580,9 +598,13 @@ ul,ol{ margin:0; padding:0; list-style:none; }
   .header-inner{ height:64px; }
   .nav{ top:64px; }
 
-  .hero-inner{ grid-template-columns:1fr; gap:34px; padding-top:40px; padding-bottom:52px; }
-  .hero-visual{ order:-1; max-width:480px; margin:0 auto; width:100%; }
+  .hero-inner{ grid-template-columns:1fr; gap:30px; padding-top:26px; padding-bottom:52px; }
+  .hero-visual{ order:-1; max-width:430px; margin:0 auto; width:100%; }
+  .hero-visual img{ border-radius:20px; }
   .hero-card{ aspect-ratio:4/3; }
+  .brand-text strong{ font-size:22px; }
+  .brand-text small{ font-size:9px; margin-top:2px; }
+  .brand-mark{ width:36px; height:36px; border-radius:10px; font-size:17px; }
   .trustbar-inner{ grid-template-columns:repeat(2,1fr); gap:14px; }
   .trust{ justify-content:flex-start; }
 
