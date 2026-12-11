@@ -43,9 +43,52 @@
 .drv-search input::-webkit-search-cancel-button{ cursor:pointer; }
 .drv-count{ font-size:13.5px; color:var(--muted); font-weight:700; }
 
+/* ---------- 원클릭툴 (드라이버 다운란 상단) ---------- */
+.hero-oneclick{ margin-top:12px; font-size:14px; }
+.hero-oneclick a{ color:var(--blue); font-weight:700; border-bottom:1px solid rgba(21,95,158,.35); padding-bottom:1px; }
+.hero-oneclick a:hover{ color:var(--navy); }
+
+.oneclick{
+  margin:0 0 28px; padding:24px 24px 18px; border-radius:22px;
+  background:linear-gradient(165deg,#f4f9ff 0%,#e8f1fa 100%);
+  border:1px solid #cfe0f2; box-shadow:var(--shadow-s);
+}
+.oc-head{ margin-bottom:18px; }
+.oc-kicker{
+  font-size:12px; font-weight:800; letter-spacing:.14em; color:var(--blue); margin-bottom:6px;
+}
+.oc-kicker span{ margin-right:2px; }
+.oc-head h3{ font-size:23px; letter-spacing:-.03em; color:var(--navy); line-height:1.3; }
+.oc-head h3 em{ font-style:normal; color:var(--blue); }
+.oc-desc{ margin-top:8px; font-size:14.5px; color:var(--muted); line-height:1.65; }
+.oc-desc b{ color:var(--navy); }
+
+.oc-list{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.oc-card{
+  position:relative; display:flex; flex-direction:column; gap:6px;
+  background:#fff; border:1px solid #dce8f4; border-radius:16px; padding:18px 18px 16px;
+  box-shadow:0 4px 12px rgba(13,44,75,.05);
+}
+.oc-no{
+  position:absolute; right:14px; top:-11px; width:24px; height:24px; border-radius:50%;
+  background:var(--navy); color:#fff; font-size:12px; font-weight:800;
+  display:flex; align-items:center; justify-content:center;
+}
+.oc-top{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.oc-top strong{ font-size:17px; color:var(--navy); letter-spacing:-.03em; }
+.oc-meta{ font-size:12.5px; font-weight:700; color:var(--blue); }
+.oc-note-line{ font-size:13px; color:var(--muted); line-height:1.6; flex:1 1 auto; }
+.oc-btn{ margin-top:6px; }
+.oc-foot{
+  margin-top:14px; padding-top:14px; border-top:1px dashed #c9dcf0;
+  font-size:13px; color:var(--muted); line-height:1.6;
+}
+.oc-foot b{ color:var(--navy); }
+.oc-foot a{ color:var(--blue); font-weight:800; }
+
 /* ---------- 제조사 탭 ---------- */
 .vendor-tabs{
-  display:flex; gap:6px; margin-bottom:18px; padding-bottom:2px;
+  display:flex; gap:6px; margin-bottom:18px; padding-bottom:2px; flex-wrap:wrap;
   overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none;
 }
 .vendor-tabs::-webkit-scrollbar{ display:none; }
@@ -56,6 +99,9 @@
   white-space:nowrap;
 }
 .vendor-tab:hover{ background:var(--soft); color:var(--navy); }
+.vendor-tab.vendor-tab-oc{ border-color:#c9dcf0; background:#f2f8fe; color:var(--blue); }
+.vendor-tab.vendor-tab-oc:hover{ background:#e6f0fa; }
+.vendor-tab.vendor-tab-oc.is-active{ background:var(--navy); border-color:var(--navy); color:#fff; }
 .vendor-tab.is-active{
   background:var(--navy); border-color:var(--navy); color:#fff;
   box-shadow:0 6px 16px rgba(13,44,75,.18);
@@ -305,6 +351,14 @@
   .drv-search input{ font-size:14.5px; padding:12px 0; }
   .drv-count{ font-size:12.5px; }
   .vendor-tab{ padding:10px 16px; font-size:14px; }
+  .vendor-tabs{ gap:5px; }
+  .oneclick{ padding:18px 16px 14px; border-radius:18px; }
+  .oc-head h3{ font-size:19px; }
+  .oc-desc{ font-size:13.5px; }
+  .oc-list{ grid-template-columns:1fr; gap:12px; }
+  .oc-card{ padding:16px 15px 14px; }
+  .oc-top strong{ font-size:16px; }
+  .oc-foot{ font-size:12.5px; }
   .vendor-panel{ padding:18px 16px 6px; border-radius:16px; }
   .vendor-head h3{ font-size:18px; }
   .vendor-head p{ font-size:13px; }
