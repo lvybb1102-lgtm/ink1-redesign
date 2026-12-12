@@ -63,7 +63,7 @@
 .oc-desc{ margin-top:8px; font-size:14.5px; color:var(--muted); line-height:1.65; }
 .oc-desc b{ color:var(--navy); }
 
-.oc-list{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.oc-list{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
 .oc-card{
   position:relative; display:flex; flex-direction:column; gap:6px;
   background:#fff; border:1px solid #dce8f4; border-radius:16px; padding:18px 18px 16px;
@@ -290,7 +290,7 @@
 .drv-toast.show{ opacity:1; visibility:visible; transform:translate(-50%,0); }
 
 /* ---------- 스캔 · 팩스 통합 카드 (v3) ---------- */
-.model-list.uni-grid{ grid-template-columns:repeat(3,1fr); gap:16px; margin-top:8px; }
+.model-list.uni-grid{ grid-template-columns:repeat(4,1fr); gap:16px; margin-top:8px; }
 .model-item.uni{
   position:relative; padding:22px 20px 18px; border-radius:16px;
   background:#fff; border:1px solid #d9e6f2; gap:9px;
@@ -313,7 +313,7 @@
   background:#f2f8fe; border:1px dashed #c9dcf0;
 }
 .scan-pick-title{ font-size:14.5px; font-weight:800; color:var(--navy); margin-bottom:10px; }
-.scan-pick ul{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.scan-pick ul{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
 .scan-pick li{ background:#fff; border-radius:10px; padding:11px 13px; font-size:12.5px; color:var(--muted); line-height:1.5; }
 .scan-pick li b{ display:block; color:var(--navy); font-size:13.5px; margin-bottom:3px; }
 
@@ -329,6 +329,7 @@
 
 /* ---------- 반응형 ---------- */
 @media (max-width:1080px){
+  .oc-list{ grid-template-columns:repeat(2,1fr); }
   .model-list{ grid-template-columns:repeat(2,1fr); }
   .model-list.uni-grid{ grid-template-columns:repeat(2,1fr); }
   .scan-pick ul, .scan-steps{ grid-template-columns:1fr; }
