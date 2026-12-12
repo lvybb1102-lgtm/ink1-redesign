@@ -27,33 +27,111 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "잉크원 (아싸렌탈 수원지사)",
-  "alternateName": "수우전산",
-  "description": "수원·경기남부 복합기·프린터 렌탈 및 수리. A3·A4 칼라복합기, 잉크젯복합기, 문서세단기, 컴퓨터·노트북, 모니터·TV, 의료기기 임대와 복사기 AS.",
-  "url": "https://ink1.kr/",
-  "telephone": "+82-1544-4065",
-  "image": "https://ink1.kr/assets/og-image.jpg",
-  "priceRange": "월 27,000원~",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "경수대로235번길 62-26 1층",
-    "addressLocality": "수원시 권선구",
-    "addressRegion": "경기도",
-    "addressCountry": "KR"
-  },
-  "geo": { "@type": "GeoCoordinates", "latitude": 37.250419, "longitude": 127.015128 },
-  "areaServed": ["수원", "안산", "화성", "용인", "평택", "성남", "경기남부"],
-  "openingHoursSpecification": [{
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
-    "opens": "09:00", "closes": "17:00"
-  }],
-  "sameAs": [
-    "https://m.blog.naver.com/lvyhs621",
-    "https://www.instagram.com/gj_printer_rental/"
-  ],
-  "founder": { "@type": "Person", "name": "최성일" }
+  "@graph": [
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://ink1.kr/#business",
+      "name": "잉크원 (아싸렌탈 수원지사)",
+      "alternateName": ["잉크원", "잉크원 수원지사", "InkOne"],
+      "description": "수원·경기남부 복합기·프린터 렌탈 및 수리 전문점. A3·A4 칼라 레이저복합기, 잉크젯복합기, 문서세단기, 컴퓨터·노트북, 모니터·TV, 플로터, 의료기기 렌탈과 복사기·프린터 수리·AS. 배송·설치비 무료, 방문·원격 서비스, 상담 1544-4065.",
+      "url": "https://ink1.kr/",
+      "telephone": "+82-1544-4065",
+      "image": "https://ink1.kr/assets/og-image.jpg",
+      "logo": "https://ink1.kr/assets/logo-drop.png",
+      "priceRange": "월 27,000원~200,000원",
+      "currenciesAccepted": "KRW",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "경수대로235번길 62-26 1층",
+        "addressLocality": "수원시 권선구",
+        "addressRegion": "경기도",
+        "addressCountry": "KR"
+      },
+      "geo": { "@type": "GeoCoordinates", "latitude": 37.250419, "longitude": 127.015128 },
+      "hasMap": "https://map.kakao.com/link/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%88%98%EC%9B%90%EC%8B%9C%20%EA%B6%8C%EC%84%A0%EA%B5%AC%20%EA%B2%BD%EC%88%98%EB%8C%80%EB%A1%9C235%EB%B2%88%EA%B8%B8%2062-26",
+      "areaServed": [
+        { "@type": "City", "name": "수원시" },
+        { "@type": "City", "name": "안산시" },
+        { "@type": "City", "name": "화성시" },
+        { "@type": "City", "name": "용인시" },
+        { "@type": "City", "name": "평택시" },
+        { "@type": "City", "name": "성남시" },
+        { "@type": "AdministrativeArea", "name": "경기남부" }
+      ],
+      "openingHoursSpecification": [{
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+        "opens": "09:00", "closes": "17:00"
+      }],
+      "contactPoint": [{
+        "@type": "ContactPoint",
+        "telephone": "+82-1544-4065",
+        "contactType": "customer service",
+        "areaServed": "KR",
+        "availableLanguage": ["Korean"]
+      }],
+      "sameAs": [
+        "https://m.blog.naver.com/lvyhs621",
+        "https://www.instagram.com/gj_printer_rental/",
+        "https://assarental.kr"
+      ],
+      "knowsAbout": [
+        "복합기 렌탈",
+        "프린터 렌탈",
+        "복사기 렌탈",
+        "복사기 수리",
+        "프린터 드라이버 설치",
+        "문서세단기 렌탈",
+        "사무용 PC 렌탈",
+        "플로터 렌탈"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ink1.kr/#website",
+      "name": "잉크원 (아싸렌탈 수원지사)",
+      "url": "https://ink1.kr/",
+      "inLanguage": "ko-KR",
+      "publisher": { "@id": "https://ink1.kr/#business" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ink1.kr/#faq",
+      "isPartOf": { "@id": "https://ink1.kr/#website" },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "설치비나 배송비가 따로 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "없습니다. 아싸렌탈은 전국 모든 지역에 배송비와 설치비를 받지 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "약정 기간을 짧게 할 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "표시된 가격은 3년 약정 기준입니다. 기종과 사용 기간에 따라 조건이 달라질 수 있으니, 상담 때 말씀해 주시면 조정 가능한 범위를 확인해 드립니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "토너·잉크 같은 소모품은 어떻게 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "렌탈 계약에 기본 출력 매수가 포함되어 있고, 사용한 매수만큼 정산합니다. 토너·잉크 등 소모품은 렌탈 기간 동안 잉크원이 책임지고 지원해 드립니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "고장 나면 언제 와 주나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "먼저 전화로 원격 점검을 하고, 해결되지 않으면 방문합니다. 렌탈 기간 내 방문 서비스는 무상입니다. 상담 1544-4065." }
+        },
+        {
+          "@type": "Question",
+          "name": "렌탈 없이 수리만 맡길 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "가능합니다. 잉크원은 복사기·프린터 임대와 수리를 함께 하고 있어, 다른 업체에서 쓰시던 기기도 수리를 맡기실 수 있습니다. 기종과 증상을 알려 주세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "세금계산서 발행이 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "사업자 거래는 세금계산서 발행이 가능합니다." }
+        }
+      ]
+    }
+  ]
 }
 </script>
 </head>

@@ -1,4 +1,49 @@
+# 잉크원 (아싸렌탈 수원지사) — https://ink1.kr
+# 검색엔진과 AI 검색 크롤러를 모두 허용합니다. (AI 학습용 크롤러 포함)
+
 User-agent: *
+Allow: /
+
+# OpenAI · 챗GPT 검색
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# 퍼플렉시티
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# 구글 제미나이 (Google-Extended)
+User-agent: Google-Extended
+Allow: /
+
+# 앤스로픽 클로드
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+# 애플 (Applebot / 애플 인텔리전스)
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# 네이버
+User-agent: Yeti
 Allow: /
 
 Sitemap: https://ink1.kr/sitemap.xml
