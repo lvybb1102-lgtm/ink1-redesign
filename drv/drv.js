@@ -57,6 +57,35 @@
     });
   });
 
+  /* ---------- 엡손 Epson Scan 2 모델 선택 ---------- */
+  var es2Select = document.getElementById('es2Model');
+  var es2Btn = document.getElementById('es2Btn');
+  var es2Meta = document.getElementById('es2Meta');
+  if (es2Select && es2Btn) {
+    es2Select.addEventListener('change', function () {
+      var opt = es2Select.options[es2Select.selectedIndex];
+      if (!opt) return;
+      var url = opt.getAttribute('data-url');
+      if (url) es2Btn.setAttribute('href', url);
+      if (es2Meta) {
+        es2Meta.textContent = '.exe · ' + (opt.getAttribute('data-size') || '') + ' · ' + (opt.getAttribute('data-ver') || '');
+      }
+    });
+  }
+
+  /* ---------- 다른 탭으로 바로 이동 (Epson Scan 2 링크) ---------- */
+  document.querySelectorAll('[data-open-tab]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      var name = el.getAttribute('data-open-tab');
+      if (!name) return;
+      e.preventDefault();
+      clearSearch();
+      showPanel(name);
+      var target = document.getElementById('epson-scan2') || document.getElementById('vendorTabs');
+      if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+
   /* ---------- 기종 검색 ---------- */
   var input = document.getElementById('drvSearch');
   var countEl = document.getElementById('drvCount');

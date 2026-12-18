@@ -23,7 +23,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../styles.css?v=7">
-<link rel="stylesheet" href="./drv.css?v=8">
+<link rel="stylesheet" href="./drv.css?v=9">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -93,7 +93,7 @@
         {
           "@type": "Question",
           "name": "원격지원은 어떻게 받나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "1544-4065로 전화 → 상담원이 6자리 인증 암호를 안내 → 원격지원 시작하기 버튼으로 367.co.kr 접속 → 실행 파일을 받아 실행 → 암호 입력 순서입니다. 평일 09:00~17:00에 가능합니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "1544-4065로 전화 → 상담원이 6자리 인증 암호를 안내 → 원격지원 시작하기 버튼으로 367.co.kr 접속 → 실행파일 접속을 눌러 실행 파일을 받아 실행 → 원격인증암호(6자리) 입력 → 인증암호 입력하기 순서입니다. 평일 09:00~17:00에 가능합니다." }
         },
         {
           "@type": "Question",
@@ -164,7 +164,7 @@
           <a class="btn btn-line btn-lg" href="#drivers">드라이버 찾기</a>
         </div>
         <p class="hero-note">평일 09:00~17:00 · 렌탈 고객은 <strong>원격지원 무상</strong>입니다</p>
-        <p class="hero-oneclick"><a href="#oneclick"><span aria-hidden="true">⚡</span> <b>원클릭툴</b> — 기종 상관없이 스캔·팩스·인쇄복구 4종 바로 받기 →</a></p>
+        <p class="hero-oneclick"><a href="#oneclick"><span aria-hidden="true">⚡</span> <b>원클릭툴</b> — 기종 상관없이 스캔·팩스·인쇄복구 4종 바로 받기 →</a> · <a href="#epson-scan2" data-open-tab="epson">엡손 <b>Epson Scan 2</b> →</a></p>
       </div>
 
       <div class="hero-visual" aria-hidden="true">
@@ -242,7 +242,8 @@
             <a class="btn-dl btn-dl-lg oc-btn" href="https://github.com/lvybb1102-lgtm/ink1-redesign/releases/download/drv-files-v1/ink1_printer_rescue_v1.zip" download rel="noopener">원클릭 다운로드 <span>.zip · 20.5KB</span></a>
           </li>
         </ul>
-        <p class="oc-foot">받은 <b>.zip 압축을 풀고</b> 안의 설치·실행 파일을 실행하세요. 설치가 막히면 <a href="tel:1544-4065">1544-4065</a>로 전화 주시면 원격으로 도와드립니다.</p>
+        <p class="oc-foot">받은 <b>.zip 압축을 풀고</b> 안의 설치·실행 파일을 실행하세요. 설치가 막히면 <a href="tel:1544-4065">1544-4065</a>로 전화 주시면 원격으로 도와드립니다.<br>
+          엡손 복합기 스캔은 전용 <b>Epson Scan 2</b>가 편합니다 — <a href="#epson-scan2" data-open-tab="epson">엡손 탭에서 내 모델로 받기 →</a></p>
       </div>
 
       <div class="drv-toolbar">
@@ -459,6 +460,31 @@
           </div>
           <span class="vendor-count">7개 기종</span>
         </div>
+
+        <!-- 엡손 전용 스캔 프로그램 Epson Scan 2 — 엡손 다운로드센터(한국) 공식 모듈, 2026-12-18 확인. 모델 계열별 설치본 / 버전이 바뀌면 파일 URL(UUID)이 바뀜 -->
+        <div class="es2" id="epson-scan2">
+          <div class="es2-copy">
+            <p class="oc-kicker"><span aria-hidden="true">⚡</span> EPSON SCAN 2</p>
+            <h3>엡손 복합기 스캔 — <em>Epson Scan 2</em></h3>
+            <p>스캔이 안 되거나 스캔 프로그램이 없을 때 쓰는 엡손 공식 스캔 드라이버·프로그램입니다.
+              엡손은 <b>모델 계열별</b>로 설치본을 나눠 제공하므로, 아래에서 <b>내 모델</b>을 고르면 맞는 공식 파일이 바로 받아집니다.</p>
+            <p class="es2-tip">윈도우 10·11 (64비트) · 설치 전 복합기와 USB 케이블을 잠시 빼 두세요.</p>
+          </div>
+          <div class="es2-pick">
+            <label for="es2Model">내 엡손 모델</label>
+            <select id="es2Model">
+              <option value="wfc5790" data-url="https://download-center.epson.com/f/module/841ce2c2-0273-4ea1-8705-4c5a167671d0/EpsonScan2_WFC5710_5790_67810_41_Signed.exe" data-size="65.7MB" data-ver="v6.7.81.0 · WF-C5710·5790">WF-C5790 (WF-C5710·5790)</option>
+              <option value="wfc579r" data-url="https://download-center.epson.com/f/module/03903263-7b50-49f0-9f0b-ff252728f51c/EpsonScan2_WFC579R_67810_41_Signed.exe" data-size="65.6MB" data-ver="v6.7.81.0 · WF-C579R">WF-C579R</option>
+              <option value="emc800" data-url="https://download-center.epson.com/f/module/f66cd956-f58e-4c3c-9513-c09bf14a3986/EpsonScan2_EMC800_67810_41_Signed.exe" data-size="65.7MB" data-ver="v6.7.81.0 · EM-C800">EM-C800</option>
+              <option value="l6190" data-url="https://download-center.epson.com/f/module/6bf34343-d275-469a-ba1b-a50ecacc109f/EpsonScan2_L6190_67810_41_Signed.exe" data-size="65.7MB" data-ver="v6.7.81.0 · L6190">L6190</option>
+              <option value="l6290" data-url="https://download3.ebz.epson.net/dsc/f/03/00/17/44/58/deb38436c4775170bf14bcda631a8dbdb8f5b3d5/EpsonScan2_L6290_67810_41_Signed_S.exe" data-size="65.8MB" data-ver="v6.7.81.0 · L6290">L6290</option>
+              <option value="l15160" data-url="https://download3.ebz.epson.net/dsc/f/03/00/16/77/59/f757375f4d3550117ce4c9ccbeddddab2dcd5313/EpsonScan2_L15160_67700_41_Signed.exe" data-size="61.8MB" data-ver="v6.7.70.0 · L15160">L15160</option>
+            </select>
+            <a class="btn-dl btn-dl-lg es2-btn" id="es2Btn" href="https://download-center.epson.com/f/module/841ce2c2-0273-4ea1-8705-4c5a167671d0/EpsonScan2_WFC5710_5790_67810_41_Signed.exe" download rel="noopener">Epson Scan 2 바로 받기 <span id="es2Meta">.exe · 65.7MB · v6.7.81.0</span></a>
+            <p class="es2-help">목록에 없는 모델(예: PX-M887F)은 <a href="https://download-center.epson.com/softwares/?language=ko&amp;os=WIN1064&amp;region=KR" target="_blank" rel="noopener">엡손 다운로드센터</a>에서 모델명으로 검색하시거나 <a href="tel:1544-4065">1544-4065</a>로 전화 주세요.</p>
+          </div>
+        </div>
+
         <ul class="model-list">
           <li class="model-item" data-name="WF-C5790 WF-C5790">
             <div class="model-top"><strong>WF-C5790</strong></div>
@@ -642,8 +668,8 @@
         <ol class="remote-steps">
           <li><b>전화 상담</b><span>1544-4065로 전화해 증상을 말씀해 주세요.</span></li>
           <li><b>6자리 암호 확인</b><span>상담원이 원격 인증 암호(6자리)를 알려 드립니다.</span></li>
-          <li><b>원격지원 실행</b><span>아래 버튼으로 367.co.kr에 접속해 실행 파일을 받아 실행합니다.</span></li>
-          <li><b>암호 입력 → 연결</b><span>받은 6자리 암호를 입력하면 상담원 화면이 연결됩니다.</span></li>
+          <li><b>원격지원 실행</b><span>아래 버튼으로 367.co.kr에 접속해 <b>실행파일 접속</b>을 누르고, 받은 실행 파일(HelpULauncher.exe)을 실행합니다.</span></li>
+          <li><b>암호 입력 → 연결</b><span>원격인증암호(6자리)를 입력하고 <b>인증암호 입력하기</b>를 누르면 상담원 화면이 연결됩니다.</span></li>
         </ol>
         <div class="remote-cta">
           <a class="btn btn-call btn-lg" href="https://367.co.kr" target="_blank" rel="noopener">
@@ -767,7 +793,7 @@
         <details>
           <summary>원격지원은 어떻게 받나요?</summary>
           <p>1544-4065로 전화 → 상담원이 6자리 인증 암호를 안내 → 위의 ‘원격지원 시작하기’ 버튼으로 367.co.kr 접속 →
-          실행 파일을 받아 실행 → 암호 입력 순서입니다. 평일 09:00~17:00에 가능합니다.</p>
+          <b>실행파일 접속</b>을 눌러 실행 파일을 받아 실행 → 원격인증암호(6자리) 입력 → <b>인증암호 입력하기</b> 순서입니다. 평일 09:00~17:00에 가능합니다.</p>
         </details>
         <details>
           <summary>맥(Mac)이나 휴대폰에서도 인쇄할 수 있나요?</summary>
@@ -841,6 +867,6 @@
 
 <div class="drv-toast" id="drvToast" role="status" aria-live="polite"></div>
 
-<script src="./drv.js" defer></script>
+<script src="./drv.js?v=2" defer></script>
 </body>
 </html>
