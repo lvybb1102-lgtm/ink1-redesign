@@ -351,6 +351,7 @@
 .es2-btn{ margin-top:2px; }
 .es2-help{ font-size:12px !important; color:var(--muted); line-height:1.55 !important; }
 .es2-help a{ color:var(--blue); font-weight:800; }
+.es2-help a[href^="tel:"]{ white-space:nowrap; }
 
 /* ---------- 반응형 ---------- */
 @media (max-width:1080px){
