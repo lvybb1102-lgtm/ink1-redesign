@@ -47,6 +47,7 @@
 .hero-oneclick{ margin-top:12px; font-size:14px; }
 .hero-oneclick a{ color:var(--blue); font-weight:700; border-bottom:1px solid rgba(21,95,158,.35); padding-bottom:1px; }
 .hero-oneclick a:hover{ color:var(--navy); }
+.hero-oneclick a.ho-es2{ white-space:nowrap; }
 
 .oneclick{
   margin:0 0 28px; padding:24px 24px 18px; border-radius:22px;
