@@ -57,6 +57,15 @@
     });
   });
 
+  /* ---------- 주소로 탭 바로 열기 (?tab=epson / #epson-scan2) ---------- */
+  (function () {
+    var m = location.search.match(/[?&]tab=([a-z0-9_-]+)/i);
+    var want = m ? m[1].toLowerCase() : (location.hash === '#epson-scan2' ? 'epson' : '');
+    if (!want) return;
+    var ok = tabs.some(function (t) { return t.getAttribute('data-tab') === want; });
+    if (ok) showPanel(want);
+  })();
+
   /* ---------- 엡손 Epson Scan 2 모델 선택 ---------- */
   var es2Select = document.getElementById('es2Model');
   var es2Btn = document.getElementById('es2Btn');
