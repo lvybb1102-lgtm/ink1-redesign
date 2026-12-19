@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://ink1.kr/assets/og-image.jpg">
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./assets/favicon.svg">
-<link rel="preload" as="image" href="./assets/hero-inkone-wide.webp">
+<link rel="preload" as="image" href="./assets/hero-team.jpg">
 <link rel="stylesheet" href="./styles.css?v=7">
 <script type="application/ld+json">
 {
@@ -135,17 +135,429 @@
   ]
 }
 </script>
+<style id="ink1-3d-upgrade">
+/* ==========================================================================
+   잉크원 3D 업그레이드 (2026-12-20)
+   · 헤더: v4 3D 로고 (CMYK 프리즘 잉크 큐브 + 컬러 그라데이션 입체 워드마크)
+   · 히어로: 직원·복합기 3D 글래스 쇼케이스 카드 + C·M·Y·K 글래스 잉크 방울
+   · 서비스 카드: 가벼운 마우스 3D 틸트 + 광택
+   모든 클래스는 logo3d- / hero3d- / tilt3d 접두사로 네임스페이스 (기존 CSS 무충돌).
+   ========================================================================== */
+
+/* ── 헤더 로고 3D ─────────────────────────────────────────────────────── */
+.logo3d-brand{
+  display:flex; align-items:center; gap:12px; min-width:0; flex:0 0 auto;
+  perspective:640px; transform-style:preserve-3d;
+}
+.logo3d-mark{
+  --krx:5deg; --kry:-8deg; --klift:0px;
+  position:relative;
+  width:46px; height:46px; border-radius:14px; flex:none;
+  display:grid; place-items:center;
+  border:1.5px solid transparent;
+  /* 안쪽: 깊은 인디고 잉크 유리 / 테두리: CMYK 무지개 프리즘 링 */
+  background:
+    linear-gradient(148deg,#0a0f33 0%,#17225c 40%,#0c3a86 72%,#0a6dbb 100%) padding-box,
+    conic-gradient(from 210deg,#22d3ee,#3b82f6,#8b5cf6,#ec4899,#f97316,#eab308,#22c55e,#22d3ee) border-box;
+  transform:rotateX(var(--krx)) rotateY(var(--kry)) translateY(var(--klift));
+  transform-style:preserve-3d;
+  box-shadow:
+    0 2px 0 #2a1f6b,
+    0 4px 0 #1e1652,
+    0 6px 0 #14103b,
+    0 8px 0 #0a0826,
+    0 14px 20px -6px rgba(8,12,50,.55),
+    inset 0 2px 1px rgba(255,255,255,.55),
+    inset 2px 0 2px rgba(255,255,255,.18),
+    inset 0 -3px 5px rgba(3,8,32,.55);
+  transition:transform .32s cubic-bezier(.2,.7,.3,1), box-shadow .32s ease;
+  will-change:transform;
+}
+.logo3d-mark::before{                /* 상단 유리 광택 하이라이트 */
+  content:""; position:absolute; left:4px; right:4px; top:3px; height:42%;
+  border-radius:9px 9px 16px 16px; pointer-events:none;
+  background:linear-gradient(180deg, rgba(255,255,255,.50) 0%, rgba(255,255,255,.16) 48%, rgba(255,255,255,0) 100%);
+  transform:translateZ(1px);
+}
+.logo3d-mark::after{                 /* 은은한 글래스 글린트 */
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:linear-gradient(115deg, transparent 34%, rgba(255,255,255,.46) 46%, rgba(255,255,255,.05) 54%, transparent 64%);
+  background-size:260% 260%; background-position:120% 0;
+  opacity:.55; transform:translateZ(2px);
+  animation:logo3d-glint 5.6s ease-in-out infinite;
+}
+.logo3d-drop{                        /* 물방울 컷아웃 PNG (CMYK 무지개 + 반짝이) */
+  width:94%; height:94%; display:block; position:relative;
+  object-fit:contain;
+  transform:translateZ(10px);
+  filter:drop-shadow(0 2px 2px rgba(2,10,34,.6)) drop-shadow(0 0 4px rgba(150,225,255,.35));
+  pointer-events:none; -webkit-user-drag:none; user-select:none;
+}
+.logo3d-mark:hover{
+  box-shadow:
+    0 2px 0 #2a1f6b, 0 4px 0 #1e1652, 0 6px 0 #14103b, 0 8px 0 #0a0826,
+    0 17px 24px -6px rgba(8,12,50,.6),
+    inset 0 2px 1px rgba(255,255,255,.62),
+    inset 2px 0 2px rgba(255,255,255,.22),
+    inset 0 -3px 5px rgba(3,8,32,.55);
+}
+@keyframes logo3d-glint{
+  0%,100%{background-position:130% 0}
+  50%{background-position:-30% 0}
+}
+.logo3d-text{
+  display:flex; align-items:baseline; gap:8px; line-height:1; white-space:nowrap;
+  transform-style:preserve-3d;
+}
+.logo3d-ink{
+  position:relative; display:inline-block; isolation:isolate; line-height:1;
+  font-size:29px; font-weight:900; letter-spacing:-.035em;
+}
+.logo3d-ink::before{                 /* 3D 익스트루전 겹층(딥 인디고·퍼플 4층 + 확산 그림자) */
+  content:attr(data-text);
+  position:absolute; left:0; top:0; z-index:0; pointer-events:none;
+  color:#1b1a55; -webkit-text-fill-color:#1b1a55;
+  text-shadow:
+    0 1px 0 #1a1a58,
+    0 2px 0 #16164e,
+    0 3px 0 #111142,
+    0 4px 0 #0b0c32,
+    0 5px 1px rgba(10,10,44,.46),
+    0 9px 10px rgba(12,14,56,.28);
+}
+.logo3d-ink > span{
+  position:relative; z-index:1; display:inline-block;
+  /* 시안 → 블루 → 바이올렛 → 마젠타 생동감 그라데이션 */
+  background:linear-gradient(102deg,#00c6ff 0%,#1f7bff 20%,#6a4dff 42%,#b93cff 62%,#ff3fa4 82%,#ffd24a 100%);
+  background-size:240% 100%; background-position:0% 50%;
+  -webkit-background-clip:text; background-clip:text;
+  color:transparent; -webkit-text-fill-color:transparent;
+  animation:logo3d-shimmer 7s ease-in-out infinite;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.78));
+}
+@keyframes logo3d-shimmer{
+  0%,100%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+}
+.logo3d-sisa{                        /* 아싸렌탈: 블루 → 마젠타/핑크 그라데이션 + 3층 입체 그림자 */
+  position:relative; display:inline-block; isolation:isolate; line-height:1;
+  font-size:18px; font-weight:800; letter-spacing:-.02em;
+}
+.logo3d-sisa::before{
+  content:attr(data-text);
+  position:absolute; left:0; top:0; z-index:0; pointer-events:none;
+  color:#1c3f86; -webkit-text-fill-color:#1c3f86;
+  text-shadow:
+    0 1px 0 #1a3a7e,
+    0 2px 0 #142d66,
+    0 3px 0 #0e2050,
+    0 4px 4px rgba(13,36,86,.24);
+}
+.logo3d-sisa > span{
+  position:relative; z-index:1; display:inline-block;
+  background:linear-gradient(96deg,#145fd9 0%,#2b7cff 24%,#8a3fe0 56%,#e6357a 82%,#ff3d6e 100%);
+  background-size:190% 100%; background-position:0% 50%;
+  -webkit-background-clip:text; background-clip:text;
+  color:transparent; -webkit-text-fill-color:transparent;
+  animation:logo3d-shimmer 9s ease-in-out infinite;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.8));
+}
+
+/* ── 히어로 3D 글래스 쇼케이스 ────────────────────────────────────────── */
+.hero3d-visual{
+  position:relative; height:524px; min-width:0;
+  display:grid; place-items:center;
+}
+.hero3d-visual .hero3d-glow{
+  position:absolute; width:500px; height:540px; left:50%; top:48%; transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side, rgba(34,211,238,.24), rgba(0,168,232,.09) 48%, transparent 72%);
+  filter:blur(8px); pointer-events:none;
+}
+.hero3d-visual .hero3d-ring{
+  position:absolute; left:50%; top:50%; width:460px; height:460px; margin:-230px 0 0 -230px;
+  border-radius:50%;
+  border:1px solid rgba(0,168,232,.20);
+  box-shadow:inset 0 0 60px rgba(0,168,232,.06);
+  pointer-events:none;
+}
+.hero3d-visual .hero3d-ring.hero3d-ring2{
+  width:340px; height:340px; margin:-170px 0 0 -170px;
+  border-style:dashed; border-color:rgba(13,60,110,.12);
+}
+
+.hero3d-stage{
+  position:relative; width:420px; height:524px;
+  perspective:1400px; perspective-origin:50% 46%;
+  touch-action:pan-y;
+  cursor:grab;
+  user-select:none; -webkit-user-select:none;
+}
+.hero3d-stage.hero3d-dragging{cursor:grabbing}
+.hero3d-scene{
+  --s:1; --rx:-6deg; --ry:-14deg; --gx:50%; --gy:40%;
+  position:absolute; left:50%; top:50%; width:420px; height:524px; margin:-262px 0 0 -210px;
+  transform-style:preserve-3d;
+  transform:scale(var(--s)) rotateX(var(--rx)) rotateY(var(--ry));
+  will-change:transform;
+}
+
+/* 바닥 그림자 + 반사 */
+.hero3d-floor{
+  position:absolute; left:50%; top:50%; width:360px; height:230px; margin:-115px 0 0 -180px;
+  transform:translateY(238px) rotateX(90deg);
+  background:radial-gradient(ellipse 46% 40% at 50% 50%, rgba(13,44,75,.32) 0%, rgba(13,44,75,.13) 44%, transparent 74%);
+  filter:blur(8px);
+  pointer-events:none;
+}
+.hero3d-reflect{
+  position:absolute; left:50%; top:50%; width:250px; height:170px; margin:-85px 0 0 -125px;
+  transform:translateY(232px) rotateX(90deg);
+  background:linear-gradient(to bottom, rgba(90,160,215,.32) 0%, rgba(120,190,235,.12) 40%, transparent 80%);
+  filter:blur(6px);
+  border-radius:44% 44% 52% 52%;
+  pointer-events:none;
+}
+
+/* 3D 글래스 쇼케이스 카드 (직원·복합기 이미지) */
+.hero3d-showcase{
+  --ph:452px;                        /* 사진 프레임 높이 */
+  --pw:calc(var(--ph) * 941 / 1672); /* 원본 941×1672 정확 비율 — 크롭 0 */
+  --pad:11px;
+  --fw:calc(var(--pw) + var(--pad) * 2);
+  --fh:calc(var(--ph) + var(--pad) * 2);
+  position:absolute; left:50%; top:calc(50% - 10px);
+  width:var(--fw); height:var(--fh);
+  margin-left:calc(var(--fw) / -2); margin-top:calc(var(--fh) / -2);
+  transform-style:preserve-3d;
+}
+.hero3d-showcase > .hero3d-layer{position:absolute; inset:0; border-radius:30px}
+.hero3d-edge{                        /* 뒤쪽 3D 두께 레이어 1 */
+  transform:translateZ(-18px);
+  background:linear-gradient(160deg, rgba(228,243,255,.96) 0%, rgba(170,208,238,.92) 55%, rgba(120,170,214,.92) 100%);
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:0 34px 58px -26px rgba(13,44,75,.55), 0 0 0 1px rgba(0,120,190,.14);
+}
+.hero3d-edge2{                       /* 뒤쪽 3D 두께 레이어 2 */
+  transform:translateZ(-9px); inset:1px;
+  background:linear-gradient(160deg, rgba(255,255,255,.96) 0%, rgba(205,232,252,.94) 55%, rgba(150,198,235,.94) 100%);
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 22px 44px -22px rgba(13,44,75,.42);
+}
+.hero3d-front{                       /* 앞면 유리 패널 */
+  transform:translateZ(2px);
+  padding:var(--pad);
+  background:linear-gradient(155deg, rgba(255,255,255,.95) 0%, rgba(233,246,255,.78) 48%, rgba(214,236,252,.68) 100%);
+  border:1px solid rgba(255,255,255,.96);
+  box-shadow:
+    0 26px 48px -24px rgba(13,44,75,.5),
+    0 0 0 1px rgba(0,168,232,.20),
+    inset 0 2px 0 rgba(255,255,255,.95),
+    inset 0 -2px 6px rgba(13,60,110,.08);
+  transform-style:preserve-3d;
+}
+.hero3d-frame{
+  position:relative; width:var(--pw); height:var(--ph);
+  aspect-ratio:941 / 1672;
+  border-radius:20px; overflow:hidden;
+  background:#eaf3fb;
+  box-shadow:
+    0 10px 22px -12px rgba(13,44,75,.45),
+    0 0 0 1px rgba(13,60,110,.14),
+    inset 0 1px 0 rgba(255,255,255,.7);
+  transform:translateZ(8px);
+}
+.hero3d-visual .hero3d-frame img{
+  display:block; width:100%; height:100%; max-width:none;
+  border-radius:0; box-shadow:none;
+  object-fit:contain; object-position:center;
+  -webkit-user-drag:none; user-select:none; pointer-events:none;
+}
+/* 유리 광택 쉬머 — 회전(--ry/--rx)에 따라 하이라이트가 이동 */
+.hero3d-glare{
+  position:absolute; inset:0; border-radius:20px; pointer-events:none; z-index:2;
+  background:
+    radial-gradient(70% 55% at var(--gx) var(--gy), rgba(255,255,255,.60) 0%, rgba(255,255,255,.20) 26%, rgba(255,255,255,0) 58%),
+    linear-gradient(118deg, transparent 30%, rgba(255,255,255,.34) 43%, rgba(255,255,255,.08) 50%, transparent 62%);
+  mix-blend-mode:screen;
+  opacity:.92;
+}
+.hero3d-front::before{               /* 유리 상단 스페큘러 엣지 */
+  content:""; position:absolute; left:14px; right:14px; top:4px; height:7px; border-radius:10px;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,.95) 22%, rgba(255,255,255,.7) 60%, transparent);
+  filter:blur(.4px); pointer-events:none;
+}
+.hero3d-front::after{                /* 하단 시안 반사광 라인 */
+  content:""; position:absolute; left:18px; right:18px; bottom:4px; height:2px; border-radius:2px;
+  background:linear-gradient(90deg, transparent, rgba(0,180,235,.55) 30%, rgba(34,211,238,.75) 50%, rgba(0,180,235,.55) 70%, transparent);
+  pointer-events:none;
+}
+
+/* 잉크 방울 (C·M·Y·K 글래스 구체) */
+.hero3d-dropwrap{
+  position:absolute; left:50%; top:50%;
+  width:var(--size); height:var(--size);
+  margin-left:calc(var(--size) / -2); margin-top:calc(var(--size) / -2);
+  transform:translate3d(var(--x),var(--y),var(--z));
+  transform-style:preserve-3d;
+}
+.hero3d-drop{
+  width:100%; height:100%; border-radius:50%; position:relative;
+  background:radial-gradient(circle at 30% 26%, #ffffff 0%, rgba(255,255,255,.92) 8%, var(--c1) 32%, var(--c2) 72%, var(--c3) 100%);
+  box-shadow:
+    inset -7px -9px 16px rgba(0,20,40,.25),
+    inset 5px 5px 12px rgba(255,255,255,.45),
+    0 18px 28px -10px rgba(13,44,75,.32),
+    0 0 24px var(--glow);
+  animation:hero3d-bob var(--dur,5.6s) ease-in-out var(--delay,0s) infinite alternate;
+  display:flex; align-items:center; justify-content:center;
+  border:1px solid rgba(255,255,255,.55);
+}
+.hero3d-drop::after{
+  content:""; position:absolute; left:22%; top:14%; width:26%; height:18%; border-radius:50%;
+  background:linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.1));
+  transform:rotate(-24deg); filter:blur(.5px);
+}
+.hero3d-drop span{
+  font-size:calc(var(--size) * .30); font-weight:900; letter-spacing:-.02em;
+  color:rgba(255,255,255,.92); text-shadow:0 2px 5px rgba(0,20,40,.35);
+  transform:translateY(2px); position:relative; z-index:1;
+}
+.hero3d-dc{--size:58px;--x:-178px;--y:-176px;--z:84px;--c1:#6fe0ff;--c2:#00a6ea;--c3:#0062a6;--glow:rgba(0,180,235,.5);--dur:5.2s;--delay:-.6s}
+.hero3d-dm{--size:46px;--x:170px;--y:-128px;--z:112px;--c1:#ff8cc4;--c2:#e6228a;--c3:#8e0b52;--glow:rgba(236,42,140,.42);--dur:6.1s;--delay:-2.2s}
+.hero3d-dy{--size:40px;--x:174px;--y:72px;--z:150px;--c1:#fff3a1;--c2:#ffcd12;--c3:#c78d00;--glow:rgba(255,205,26,.5);--dur:5.7s;--delay:-3.4s}
+.hero3d-dk{--size:50px;--x:-176px;--y:120px;--z:126px;--c1:#7e93aa;--c2:#26364b;--c3:#0c1522;--glow:rgba(38,54,75,.38);--dur:6.6s;--delay:-1.2s}
+.hero3d-dk span{color:rgba(255,255,255,.85)}
+@keyframes hero3d-bob{
+  from{transform:translateY(-7px) translateX(-2px)}
+  to{transform:translateY(7px) translateX(2px)}
+}
+
+.hero3d-hint{
+  position:absolute; left:50%; bottom:0; transform:translateX(-50%);
+  font-size:12px; color:#415a72; white-space:nowrap;
+  display:flex; align-items:center; gap:6px; pointer-events:none;
+  padding:4px 12px 4px 10px; border-radius:999px;
+  background:rgba(255,255,255,.86); border:1px solid rgba(13,60,110,.09);
+  box-shadow:0 8px 18px -12px rgba(13,60,110,.4);
+  z-index:4; transition:opacity .3s ease;
+}
+.hero3d-hint svg{width:14px; height:14px; opacity:.7}
+
+/* ── 서비스 카드 가벼운 3D 틸트 + 광택 (내용·링크 무변경) ──────────────── */
+.value-card.tilt3d{
+  --cx:0deg; --cy:0deg; --mx:30%; --my:20%; --lift:0px;
+  position:relative; overflow:hidden;
+  transform:perspective(900px) rotateX(var(--cx)) rotateY(var(--cy)) translateY(var(--lift));
+  transition:transform .28s cubic-bezier(.2,.7,.3,1), box-shadow .28s ease;
+  transform-style:preserve-3d; will-change:transform;
+}
+.value-card.tilt3d.tilting{transition:transform .06s linear, box-shadow .2s ease}
+.value-card.tilt3d:hover{--lift:-4px; box-shadow:0 22px 40px -18px rgba(13,60,110,.36), 0 1px 2px rgba(16,40,64,.05)}
+.value-card.tilt3d::before{
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:radial-gradient(120% 90% at 100% 0%, rgba(34,211,238,.13), transparent 55%);
+  opacity:.9;
+}
+.value-card.tilt3d::after{
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:radial-gradient(circle at var(--mx) var(--my), rgba(255,255,255,.85) 0%, rgba(255,255,255,.22) 24%, rgba(255,255,255,0) 48%);
+  opacity:0; transition:opacity .2s ease; mix-blend-mode:screen;
+}
+.value-card.tilt3d.tilting::after{opacity:1}
+
+/* ── 반응형 (라이브 헤더·히어로 그리드에 맞춘 크기 조절) ───────────────── */
+@media (max-width:1120px) and (min-width:901px){
+  .site-header .header-inner{gap:12px}
+  .site-header .logo3d-brand{gap:8px}
+  .site-header .logo3d-mark{width:42px; height:42px; border-radius:13px}
+  .site-header .logo3d-ink{font-size:24px}
+  .site-header .logo3d-sisa{font-size:14.5px}
+  .site-header .logo3d-text{gap:5px}
+  .site-header .nav a{padding:9px 6px; font-size:13.5px}
+}
+@media (max-width:900px){
+  .hero .hero3d-visual{order:2; width:100%; max-width:460px; margin:0 auto; height:524px}
+  .hero3d-visual .hero3d-glow{width:400px; height:460px}
+  .hero3d-visual .hero3d-ring{width:400px; height:400px; margin:-200px 0 0 -200px}
+  .hero3d-visual .hero3d-ring.hero3d-ring2{width:300px; height:300px; margin:-150px 0 0 -150px}
+  .logo3d-brand{gap:10px}
+  .logo3d-mark{width:42px; height:42px; border-radius:13px}
+  .logo3d-ink{font-size:25px}
+  .logo3d-sisa{font-size:15.5px}
+}
+@media (max-width:640px){
+  .hero .hero3d-visual{height:auto; padding:6px 0 16px; margin:0 auto}
+  .hero3d-visual .hero3d-glow{width:330px; height:400px; top:50%}
+  .hero3d-visual .hero3d-ring{width:290px; height:290px; margin:-145px 0 0 -145px}
+  .hero3d-visual .hero3d-ring.hero3d-ring2{width:210px; height:210px; margin:-105px 0 0 -105px}
+  .hero3d-stage{width:100%; height:436px}
+  .hero3d-scene{--s:.78}
+  .hero3d-hint{bottom:0; font-size:11px; padding:3px 10px 3px 8px}
+}
+@media (max-width:560px){
+  .site-header .header-inner{gap:10px}
+  .logo3d-brand{gap:7px}
+  .logo3d-mark{width:38px; height:38px; border-radius:12px}
+  .logo3d-ink{font-size:22px}
+  .logo3d-ink::before{
+    text-shadow:
+      0 1px 0 #1a1a58,
+      0 2px 0 #16164e,
+      0 3px 0 #111142,
+      0 4px 2px rgba(10,10,44,.42);
+  }
+  .logo3d-text{gap:5px}
+  .logo3d-sisa{font-size:13px}
+  .logo3d-sisa::before{
+    text-shadow:
+      0 1px 0 #1a3a7e,
+      0 2px 0 #142d66,
+      0 3px 2px rgba(14,32,80,.34);
+  }
+  .site-header .header-actions{gap:7px}
+  .site-header .header-actions .btn-call.btn-sm{padding:9px 11px; font-size:13.5px; gap:6px}
+  .site-header .header-actions .btn-call.btn-sm svg{width:16px; height:16px}
+  .site-header .nav-toggle{width:40px; height:40px}
+}
+@media (max-width:380px){
+  .site-header .header-inner{gap:8px}
+  .logo3d-brand{gap:6px}
+  .logo3d-mark{width:36px; height:36px}
+  .logo3d-ink{font-size:21px}
+  .logo3d-text{gap:4px}
+  .logo3d-sisa{font-size:12px}
+  .site-header .header-actions{gap:6px}
+  .site-header .header-actions .btn-call.btn-sm{padding:8px 9px; font-size:12.5px; gap:5px}
+  .site-header .header-actions .btn-call.btn-sm svg{width:15px; height:15px}
+  .site-header .nav-toggle{width:38px; height:38px}
+  .hero3d-stage{height:410px}
+  .hero3d-scene{--s:.72}
+}
+@media (max-width:350px){
+  .logo3d-sisa{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero3d-drop{animation:none}
+  .logo3d-mark{transition:none}
+  .logo3d-mark::after{animation:none; opacity:0}
+  .logo3d-ink > span{animation:none}
+  .logo3d-sisa > span{animation:none}
+  .value-card.tilt3d{transition:none}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 바로가기</a>
 
 <header class="site-header" id="top">
   <div class="wrap header-inner">
-    <a class="brand" href="./" aria-label="잉크원 홈">
-      <img class="brand-mark" src="./assets/logo-drop.png?v=3" alt="" width="44" height="44" decoding="async">
-      <span class="brand-text">
-        <strong>잉크원</strong>
-        <small>아싸렌탈 수원지사</small>
+    <a class="logo3d-brand" href="./" aria-label="잉크원 홈">
+      <span class="logo3d-mark" aria-hidden="true">
+        <img class="logo3d-drop" src="./assets/ink-drop.png" alt="" width="192" height="192" decoding="async" draggable="false">
+      </span>
+      <span class="logo3d-text">
+        <strong class="logo3d-ink" data-text="잉크원"><span>잉크원</span></strong>
+        <span class="logo3d-sisa" data-text="아싸렌탈"><span>아싸렌탈</span></span>
       </span>
     </a>
 
@@ -202,11 +614,41 @@
         <p style="margin-top:10px;font-size:13.5px"><a href="./drv/#oneclick" style="color:#155f9e;font-weight:700">⚡ 원클릭툴 — 스캔·팩스 통합 3종 바로 받기 →</a></p>
       </div>
 
-      <div class="hero-visual">
-        <picture>
-          <source media="(max-width:900px)" srcset="./assets/hero-inkone-tall.webp">
-          <img src="./assets/hero-inkone-wide.webp" width="1400" height="1050" alt="아싸렌탈 수원지사·잉크원 설치 기사와 복합기 — 프린터·복사기·PC 임대/판매, 상담 1544-4065" fetchpriority="high">
-        </picture>
+      <div class="hero-visual hero3d-visual" id="heroVisual" aria-label="3D 글래스 쇼케이스 카드와 C M Y K 잉크 방울">
+        <div class="hero3d-glow" aria-hidden="true"></div>
+        <div class="hero3d-ring" aria-hidden="true"></div>
+        <div class="hero3d-ring hero3d-ring2" aria-hidden="true"></div>
+
+        <div class="hero3d-stage" id="hero3dStage" role="img" aria-label="마우스 또는 터치로 회전하는 3D 직원·복합기 글래스 카드">
+          <div class="hero3d-scene" id="hero3dScene">
+            <div class="hero3d-floor" aria-hidden="true"></div>
+            <div class="hero3d-reflect" aria-hidden="true"></div>
+
+            <div class="hero3d-showcase">
+              <!-- 3D 글래스 두께 레이어(이중 테두리) -->
+              <div class="hero3d-layer hero3d-edge" aria-hidden="true"></div>
+              <div class="hero3d-layer hero3d-edge2" aria-hidden="true"></div>
+              <!-- 앞면 유리 패널 + 직원·복합기 사진 -->
+              <div class="hero3d-layer hero3d-front">
+                <div class="hero3d-frame">
+                  <img src="./assets/hero-team.jpg" alt="아싸렌탈 수원지사·잉크원 남녀 직원과 대형 복합기 — 프린터·복사기·PC 임대/판매, 상담 1544-4065" width="700" height="1244" decoding="async" fetchpriority="high" draggable="false">
+                  <div class="hero3d-glare" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- C·M·Y·K 잉크 방울 -->
+            <div class="hero3d-dropwrap hero3d-dc" aria-hidden="true"><div class="hero3d-drop"><span>C</span></div></div>
+            <div class="hero3d-dropwrap hero3d-dm" aria-hidden="true"><div class="hero3d-drop"><span>M</span></div></div>
+            <div class="hero3d-dropwrap hero3d-dy" aria-hidden="true"><div class="hero3d-drop"><span>Y</span></div></div>
+            <div class="hero3d-dropwrap hero3d-dk" aria-hidden="true"><div class="hero3d-drop"><span>K</span></div></div>
+          </div>
+        </div>
+
+        <p class="hero3d-hint" id="hero3dHint">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6M20 12a8 8 0 0 1-13.7 5.6" stroke="#5b7c99" stroke-width="1.8" stroke-linecap="round"/><path d="M18 3v4h-4M6 21v-4h4" stroke="#5b7c99" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>마우스를 움직여 회전해 보세요</span>
+        </p>
       </div>
     </div>
 
@@ -831,5 +1273,184 @@
 </nav>
 
 <script src="./script.js" defer></script>
+<script id="ink1-3d-script">
+/* 잉크원 3D 업그레이드 (2026-12-20) — 히어로 글래스 쇼케이스 회전 · 로고 큐브 틸트 · 서비스 카드 틸트 */
+(function () {
+  'use strict';
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  /* ---------- 히어로 3D 글래스 쇼케이스 회전 ---------- */
+  var scene = document.getElementById('hero3dScene');
+  var stage = document.getElementById('hero3dStage');
+  var heroVisual = document.getElementById('heroVisual');
+  var hint = document.getElementById('hero3dHint');
+
+  if (scene && stage) {
+    var BASE_RX = -6, BASE_RY = -14;
+    var target = { rx: BASE_RX, ry: BASE_RY };
+    var cur = { rx: BASE_RX, ry: BASE_RY };
+    var dragging = false, lastInteract = 0, lastX = 0, lastY = 0, dragBaseRX = BASE_RX, dragBaseRY = BASE_RY;
+
+    /* 데스크톱: 히어로 영역의 마우스 위치에 따라 회전 */
+    if (heroVisual) {
+      heroVisual.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch' || reduce) return;
+        var r = heroVisual.getBoundingClientRect();
+        var nx = clamp(((e.clientX - r.left) / r.width) * 2 - 1, -1, 1);
+        var ny = clamp(((e.clientY - r.top) / r.height) * 2 - 1, -1, 1);
+        target.ry = BASE_RY + nx * 24;
+        target.rx = clamp(BASE_RX - ny * 11, -20, 8);
+        lastInteract = Date.now();
+      });
+      heroVisual.addEventListener('pointerleave', function (e) {
+        if (e.pointerType === 'touch' || reduce) return;
+        target.rx = BASE_RX; target.ry = BASE_RY; lastInteract = 0;
+      });
+    }
+
+    /* 모바일/데스크톱: 터치·포인터 드래그 회전 */
+    stage.addEventListener('pointerdown', function (e) {
+      if (reduce) return;
+      dragging = true;
+      stage.classList.add('hero3d-dragging');
+      lastX = e.clientX; lastY = e.clientY;
+      dragBaseRX = target.rx; dragBaseRY = target.ry;
+      lastInteract = Date.now();
+      if (e.pointerType !== 'touch' && stage.setPointerCapture) { try { stage.setPointerCapture(e.pointerId); } catch (_) {} }
+      if (hint) hint.style.opacity = '0';
+    });
+    stage.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - lastX, dy = e.clientY - lastY;
+      if (e.pointerType === 'touch') {
+        dragBaseRY = clamp(dragBaseRY + dx * 0.55, -44, 20);
+        dragBaseRX = clamp(dragBaseRX - dy * 0.42, -24, 12);
+        target.ry = dragBaseRY; target.rx = dragBaseRX;
+      } else {
+        target.ry = clamp(target.ry + dx * 0.35, -44, 20);
+        target.rx = clamp(target.rx - dy * 0.28, -24, 12);
+      }
+      lastX = e.clientX; lastY = e.clientY;
+      lastInteract = Date.now();
+    });
+    function endDrag() {
+      if (!dragging) return;
+      dragging = false;
+      stage.classList.remove('hero3d-dragging');
+      lastInteract = Date.now();
+    }
+    stage.addEventListener('pointerup', endDrag);
+    stage.addEventListener('pointercancel', endDrag);
+    stage.addEventListener('pointerleave', endDrag);
+
+    /* 렌더 루프: 부드러운 보간 + 유휴 시 자동 부유(스웨이) */
+    var t0 = Date.now();
+    function loop() {
+      var now = Date.now();
+      if (!dragging && now - lastInteract > 1800) {
+        var t = (now - t0) / 1000;
+        target.ry = BASE_RY + Math.sin(t * 0.62) * 4.2;
+        target.rx = BASE_RX + Math.cos(t * 0.47) * 1.6;
+      }
+      cur.rx += (target.rx - cur.rx) * 0.085;
+      cur.ry += (target.ry - cur.ry) * 0.085;
+      scene.style.setProperty('--rx', cur.rx.toFixed(2) + 'deg');
+      scene.style.setProperty('--ry', cur.ry.toFixed(2) + 'deg');
+      /* 유리 광택 쉬머: 회전하면 하이라이트도 따라 이동 */
+      scene.style.setProperty('--gx', clamp(50 + (cur.ry - BASE_RY) * 1.25, 8, 92).toFixed(1) + '%');
+      scene.style.setProperty('--gy', clamp(40 - (cur.rx - BASE_RX) * 1.8, 8, 92).toFixed(1) + '%');
+      if (!reduce) requestAnimationFrame(loop);
+    }
+    if (reduce) {
+      scene.style.setProperty('--rx', BASE_RX + 'deg');
+      scene.style.setProperty('--ry', BASE_RY + 'deg');
+      scene.style.setProperty('--gx', '50%');
+      scene.style.setProperty('--gy', '40%');
+    } else {
+      requestAnimationFrame(loop);
+    }
+
+    /* 모바일 안내 문구 전환 */
+    if (hint && window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
+      var span = hint.querySelector('span');
+      if (span) span.textContent = '손가락으로 드래그해 회전해 보세요';
+    }
+  }
+
+  /* ---------- 서비스 카드(WHY 섹션) 가벼운 3D 틸트 + 광택 ---------- */
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.value-card'));
+  cards.forEach(function (card) {
+    if (reduce) return;
+    card.classList.add('tilt3d');
+    card.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch' || reduce) return;
+      var r = card.getBoundingClientRect();
+      var px = clamp((e.clientX - r.left) / r.width, 0, 1);
+      var py = clamp((e.clientY - r.top) / r.height, 0, 1);
+      card.classList.add('tilting');
+      card.style.setProperty('--cx', ((0.5 - py) * 9).toFixed(2) + 'deg');
+      card.style.setProperty('--cy', ((px - 0.5) * 10).toFixed(2) + 'deg');
+      card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+      card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+    });
+    card.addEventListener('pointerleave', function () {
+      card.classList.remove('tilting');
+      card.style.setProperty('--cx', '0deg');
+      card.style.setProperty('--cy', '0deg');
+    });
+    card.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch' && !reduce) {
+        var r = card.getBoundingClientRect();
+        var px = clamp((e.clientX - r.left) / r.width, 0, 1);
+        var py = clamp((e.clientY - r.top) / r.height, 0, 1);
+        card.classList.add('tilting');
+        card.style.setProperty('--cx', ((0.5 - py) * 8).toFixed(2) + 'deg');
+        card.style.setProperty('--cy', ((px - 0.5) * 9).toFixed(2) + 'deg');
+        card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+        card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+        setTimeout(function () {
+          card.classList.remove('tilting');
+          card.style.setProperty('--cx', '0deg');
+          card.style.setProperty('--cy', '0deg');
+        }, 650);
+      }
+    });
+  });
+
+  /* ---------- 로고 3D 큐브 틸트 (마우스 호버 + 터치 탭) ---------- */
+  var brand = document.querySelector('.logo3d-brand');
+  var mark = document.querySelector('.logo3d-mark');
+  if (brand && mark && !reduce) {
+    var K_RX = 5, K_RY = -8;
+    brand.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return;
+      var r = mark.getBoundingClientRect();
+      var px = clamp((e.clientX - r.left) / r.width, 0, 1);
+      var py = clamp((e.clientY - r.top) / r.height, 0, 1);
+      mark.style.setProperty('--kry', (K_RY + (px - 0.5) * 26).toFixed(1) + 'deg');
+      mark.style.setProperty('--krx', (K_RX + (0.5 - py) * 22).toFixed(1) + 'deg');
+      mark.style.setProperty('--klift', '-2px');
+    });
+    brand.addEventListener('pointerleave', function () {
+      mark.style.setProperty('--kry', K_RY + 'deg');
+      mark.style.setProperty('--krx', K_RX + 'deg');
+      mark.style.setProperty('--klift', '0px');
+    });
+    brand.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch') {
+        mark.style.setProperty('--kry', '14deg');
+        mark.style.setProperty('--krx', '-9deg');
+        mark.style.setProperty('--klift', '-2px');
+        setTimeout(function () {
+          mark.style.setProperty('--kry', K_RY + 'deg');
+          mark.style.setProperty('--krx', K_RX + 'deg');
+          mark.style.setProperty('--klift', '0px');
+        }, 560);
+      }
+    });
+  }
+})();
+</script>
 </body>
 </html>
