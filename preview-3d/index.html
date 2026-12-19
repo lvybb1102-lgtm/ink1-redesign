@@ -48,101 +48,124 @@
   header{position:relative;z-index:5}
   .nav{
     display:flex;align-items:center;justify-content:space-between;gap:12px;
-    height:66px;
+    height:70px;
   }
-  /* ── 로고 3D (볼록 유리 큐브 + 입체 워드마크) ── */
+  /* ── 로고 3D (프리즘 잉크 큐브 + CMYK 물방울 + 컬러 그라데이션 입체 워드마크) ── */
   .brand{
-    display:flex;align-items:center;gap:10px;min-width:0;
+    display:flex;align-items:center;gap:12px;min-width:0;
     perspective:640px;transform-style:preserve-3d;
   }
   .brand-mark{
     --krx:5deg;--kry:-8deg;--klift:0px;
     position:relative;
-    width:38px;height:38px;border-radius:12px;flex:none;
+    width:46px;height:46px;border-radius:14px;flex:none;
     display:grid;place-items:center;
-    background:linear-gradient(140deg,#0a2440 0%,#124f86 44%,#0a8fd0 80%,#25c6ef 100%);
+    border:1.5px solid transparent;
+    /* 안쪽: 깊은 인디고 잉크 유리 / 테두리: CMYK 무지개 프리즘 링 */
+    background:
+      linear-gradient(148deg,#0a0f33 0%,#17225c 40%,#0c3a86 72%,#0a6dbb 100%) padding-box,
+      conic-gradient(from 210deg,#22d3ee,#3b82f6,#8b5cf6,#ec4899,#f97316,#eab308,#22c55e,#22d3ee) border-box;
     transform:rotateX(var(--krx)) rotateY(var(--kry)) translateY(var(--klift));
     transform-style:preserve-3d;
     box-shadow:
-      /* 볼록 3D 두께(하단 깊이) 4층 */
-      0 2px 0 #0e4f86,
-      0 4px 0 #0a3d6c,
-      0 6px 0 #072e55,
-      0 8px 0 #051f3c,
-      0 13px 18px -6px rgba(6,42,80,.55),
+      /* 볼록 3D 두께(하단 깊이) 4층 — 딥 네이비/다크 퍼플 */
+      0 2px 0 #2a1f6b,
+      0 4px 0 #1e1652,
+      0 6px 0 #14103b,
+      0 8px 0 #0a0826,
+      0 14px 20px -6px rgba(8,12,50,.55),
       /* 상단 흰빛 유리 하이라이트 + 하단 음영 */
-      inset 0 2px 1px rgba(255,255,255,.62),
-      inset 2px 0 2px rgba(255,255,255,.20),
-      inset 0 -3px 5px rgba(4,25,50,.42);
+      inset 0 2px 1px rgba(255,255,255,.55),
+      inset 2px 0 2px rgba(255,255,255,.18),
+      inset 0 -3px 5px rgba(3,8,32,.55);
     transition:transform .32s cubic-bezier(.2,.7,.3,1), box-shadow .32s ease;
     will-change:transform;
   }
   .brand-mark::before{                /* 상단 유리 광택 하이라이트 */
-    content:"";position:absolute;left:4px;right:4px;top:3px;height:44%;
+    content:"";position:absolute;left:4px;right:4px;top:3px;height:42%;
     border-radius:9px 9px 16px 16px;pointer-events:none;
-    background:linear-gradient(180deg, rgba(255,255,255,.62) 0%, rgba(255,255,255,.22) 46%, rgba(255,255,255,0) 100%);
+    background:linear-gradient(180deg, rgba(255,255,255,.50) 0%, rgba(255,255,255,.16) 48%, rgba(255,255,255,0) 100%);
     transform:translateZ(1px);
   }
   .brand-mark::after{                 /* 은은한 글래스 글린트 */
     content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-    background:linear-gradient(115deg, transparent 34%, rgba(255,255,255,.52) 46%, rgba(255,255,255,.06) 54%, transparent 64%);
+    background:linear-gradient(115deg, transparent 34%, rgba(255,255,255,.46) 46%, rgba(255,255,255,.05) 54%, transparent 64%);
     background-size:260% 260%;background-position:120% 0;
-    opacity:.6;transform:translateZ(2px);
+    opacity:.55;transform:translateZ(2px);
     animation:cubeGlint 5.6s ease-in-out infinite;
   }
-  .brand-mark svg{
-    width:22px;height:22px;display:block;position:relative;
+  .brand-mark .ink-drop{              /* 원본 로고 물방울(CMYK 무지개+반짝이) 컷아웃 PNG */
+    width:94%;height:94%;display:block;position:relative;
+    object-fit:contain;
     transform:translateZ(10px);
-    filter:drop-shadow(0 2px 2px rgba(4,28,56,.5));
+    filter:drop-shadow(0 2px 2px rgba(2,10,34,.6)) drop-shadow(0 0 4px rgba(150,225,255,.35));
+    pointer-events:none;-webkit-user-drag:none;user-select:none;
   }
   .brand-mark:hover{
     box-shadow:
-      0 2px 0 #0e4f86, 0 4px 0 #0a3d6c, 0 6px 0 #072e55, 0 8px 0 #051f3c,
-      0 16px 22px -6px rgba(6,42,80,.6),
-      inset 0 2px 1px rgba(255,255,255,.68),
-      inset 2px 0 2px rgba(255,255,255,.24),
-      inset 0 -3px 5px rgba(4,25,50,.42);
+      0 2px 0 #2a1f6b, 0 4px 0 #1e1652, 0 6px 0 #14103b, 0 8px 0 #0a0826,
+      0 17px 24px -6px rgba(8,12,50,.6),
+      inset 0 2px 1px rgba(255,255,255,.62),
+      inset 2px 0 2px rgba(255,255,255,.22),
+      inset 0 -3px 5px rgba(3,8,32,.55);
   }
   @keyframes cubeGlint{
     0%,100%{background-position:130% 0}
     50%{background-position:-30% 0}
   }
-  .brand-text{display:flex;align-items:baseline;gap:7px;line-height:1;white-space:nowrap;transform-style:preserve-3d}
+  .brand-text{display:flex;align-items:baseline;gap:8px;line-height:1;white-space:nowrap;transform-style:preserve-3d}
   .brand-ink{
     position:relative;display:inline-block;isolation:isolate;
-    font-size:21px;font-weight:800;letter-spacing:-.03em;
+    font-size:29px;font-weight:900;letter-spacing:-.035em;
   }
-  .brand-ink::before{                 /* 3D 익스트루전 겹층(4층 + 확산 그림자) */
+  .brand-ink::before{                 /* 3D 익스트루전 겹층(딥 인디고·퍼플 4층 + 확산 그림자) */
     content:attr(data-text);
     position:absolute;left:0;top:0;z-index:0;pointer-events:none;
-    color:#0a3560;-webkit-text-fill-color:#0a3560;
+    color:#1b1a55;-webkit-text-fill-color:#1b1a55;
     text-shadow:
-      0 1px 0 #0c3d6d,
-      0 2px 0 #0a345e,
-      0 3px 0 #082b50,
-      0 4px 0 #062241,
-      0 5px 1px rgba(6,34,64,.42),
-      0 8px 9px rgba(6,36,70,.26);
+      0 1px 0 #1a1a58,
+      0 2px 0 #16164e,
+      0 3px 0 #111142,
+      0 4px 0 #0b0c32,
+      0 5px 1px rgba(10,10,44,.46),
+      0 9px 10px rgba(12,14,56,.28);
   }
   .brand-ink > span{
     position:relative;z-index:1;display:inline-block;
-    background:linear-gradient(102deg,#0b2442 0%,#124f86 20%,#0b8fd0 40%,#57e6f8 49%,#0b9cdb 58%,#155f9e 82%,#0c3660 100%);
-    background-size:230% 100%;background-position:0% 50%;
+    /* 시안 → 블루 → 바이올렛 → 마젠타 생동감 그라데이션 */
+    background:linear-gradient(102deg,#00c6ff 0%,#1f7bff 20%,#6a4dff 42%,#b93cff 62%,#ff3fa4 82%,#ffd24a 100%);
+    background-size:240% 100%;background-position:0% 50%;
     -webkit-background-clip:text;background-clip:text;
     color:transparent;-webkit-text-fill-color:transparent;
     animation:inkShimmer 7s ease-in-out infinite;
-    filter:drop-shadow(0 1px 0 rgba(255,255,255,.7));
+    filter:drop-shadow(0 1px 0 rgba(255,255,255,.78));
   }
   @keyframes inkShimmer{
     0%,100%{background-position:0% 50%}
     50%{background-position:100% 50%}
   }
-  .brand-text > span{                 /* 아싸렌탈: 얇은 입체 그림자 + 블루톤 */
-    font-size:13.5px;font-weight:700;letter-spacing:-.01em;color:#155f9e;
+  .brand-sisa{                        /* 아싸렌탈: 블루 → 마젠타/핑크 그라데이션 + 3층 입체 그림자 */
+    position:relative;display:inline-block;isolation:isolate;
+    font-size:18px;font-weight:800;letter-spacing:-.02em;
+  }
+  .brand-sisa::before{
+    content:attr(data-text);
+    position:absolute;left:0;top:0;z-index:0;pointer-events:none;
+    color:#1c3f86;-webkit-text-fill-color:#1c3f86;
     text-shadow:
-      0 1px 0 rgba(255,255,255,.9),
-      0 2px 0 rgba(13,72,130,.30),
-      0 3px 4px rgba(13,60,110,.22);
+      0 1px 0 #1a3a7e,
+      0 2px 0 #142d66,
+      0 3px 0 #0e2050,
+      0 4px 4px rgba(13,36,86,.24);
+  }
+  .brand-sisa > span{
+    position:relative;z-index:1;display:inline-block;
+    background:linear-gradient(96deg,#145fd9 0%,#2b7cff 24%,#8a3fe0 56%,#e6357a 82%,#ff3d6e 100%);
+    background-size:190% 100%;background-position:0% 50%;
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+    animation:inkShimmer 9s ease-in-out infinite;
+    filter:drop-shadow(0 1px 0 rgba(255,255,255,.8));
   }
   .menu{display:flex;align-items:center;gap:4px}
   .menu a{
@@ -464,6 +487,10 @@
   @media (max-width:1020px){
     .hero{grid-template-columns:1fr 1fr}
     .menu a{padding:8px 9px;font-size:13.5px}
+    .brand{gap:11px}
+    .brand-mark{width:44px;height:44px}
+    .brand-ink{font-size:27px}
+    .brand-sisa{font-size:17px}
     .hero-visual{height:500px}
     .hero-visual .glow{width:360px;height:420px}
     .hero-visual .ring{width:380px;height:380px;margin:-190px 0 0 -190px}
@@ -472,9 +499,14 @@
   }
   @media (max-width:860px){
     .wrap{padding:0 20px}
-    .nav{height:58px}
+    .nav{height:64px}
     .menu{gap:0}
-    .menu a{font-size:13px;padding:7px 8px}
+    .menu a{font-size:12.5px;padding:7px 7px}
+    .brand{gap:9px}
+    .brand-mark{width:42px;height:42px;border-radius:13px}
+    .brand-ink{font-size:25px}
+    .brand-sisa{font-size:15.5px}
+    .brand-text{gap:6px}
     .hero{grid-template-columns:1fr;gap:2px;padding-top:2px}
     .hero-copy{padding-top:6px}
     h1{font-size:clamp(27px,7vw,36px);margin-bottom:10px}
@@ -500,22 +532,41 @@
     .card p{font-size:12.5px}
     .cards-sec{padding-bottom:20px}
   }
-  @media (max-width:480px){
+  @media (max-width:560px){
     .menu{display:none}
+    .nav{height:58px;gap:8px}
     .brand{gap:8px}
-    .brand-mark{width:35px;height:35px;border-radius:11px}
-    .brand-mark svg{width:20px;height:20px}
-    .brand-ink{font-size:19px}
+    .brand-mark{width:40px;height:40px;border-radius:12px}
+    .brand-ink{font-size:24px}
     .brand-ink::before{
       text-shadow:
-        0 1px 0 #0c3d6d,
-        0 2px 0 #0a345e,
-        0 3px 0 #082b50,
-        0 4px 2px rgba(6,34,64,.40);
+        0 1px 0 #1a1a58,
+        0 2px 0 #16164e,
+        0 3px 0 #111142,
+        0 4px 2px rgba(10,10,44,.42);
     }
     .brand-text{gap:6px}
-    .brand-text > span{font-size:12px}
+    .brand-sisa{font-size:14.5px}
+    .brand-sisa::before{
+      text-shadow:
+        0 1px 0 #1a3a7e,
+        0 2px 0 #142d66,
+        0 3px 2px rgba(14,32,80,.34);
+    }
+    .nav-phone{flex:none;font-size:14.5px;padding:9px 14px;gap:7px}
+  }
+  @media (max-width:480px){
     .wrap{padding:0 18px}
+  }
+  @media (max-width:380px){
+    .wrap{padding:0 14px}
+    .nav{gap:6px}
+    .brand{gap:7px}
+    .brand-mark{width:38px;height:38px;border-radius:11px}
+    .brand-ink{font-size:22px}
+    .brand-text{gap:5px}
+    .brand-sisa{font-size:13.5px}
+    .nav-phone{font-size:13.5px;padding:8px 12px;gap:6px}
   }
   @media (prefers-reduced-motion:reduce){
     .drop{animation:none}
@@ -524,6 +575,7 @@
     .brand-mark{transition:none}
     .brand-mark::after{animation:none;opacity:0}
     .brand-ink > span{animation:none}
+    .brand-sisa > span{animation:none}
   }
 </style>
 </head>
@@ -534,13 +586,9 @@
     <div class="nav">
       <a class="brand" href="#top" aria-label="잉크원 아싸렌탈">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 2.6c3.6 4.3 6.6 7.7 6.6 11.6a6.6 6.6 0 1 1-13.2 0C5.4 10.3 8.4 6.9 12 2.6Z" fill="url(#dg)"/>
-            <path d="M9.3 14.2c.2 1.7 1.4 3 3.1 3.3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".85"/>
-            <defs><linearGradient id="dg" x1="5" y1="3" x2="19" y2="21" gradientUnits="userSpaceOnUse"><stop stop-color="#7ff0ff"/><stop offset="1" stop-color="#c9f7ff"/></linearGradient></defs>
-          </svg>
+          <img class="ink-drop" src="ink-drop.png" alt="" width="192" height="192" decoding="async" draggable="false">
         </span>
-        <span class="brand-text"><strong class="brand-ink" data-text="잉크원"><span>잉크원</span></strong><span>아싸렌탈</span></span>
+        <span class="brand-text"><strong class="brand-ink" data-text="잉크원"><span>잉크원</span></strong><span class="brand-sisa" data-text="아싸렌탈"><span>아싸렌탈</span></span></span>
       </a>
       <nav class="menu" aria-label="주요 메뉴">
         <a href="#cards">임대 안내</a>
